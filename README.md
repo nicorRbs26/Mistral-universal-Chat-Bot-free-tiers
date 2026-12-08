@@ -633,24 +633,29 @@ inp.onchange = async (e) => {
 
 ## 🎨 Design & Expérience Utilisateur
 
-### Thème Cyberpunk Futuriste
+### Thème « Atelier Éditorial »
 
-- **Palette de couleurs** : Void (#020509), Cyan néon (#00e5ff), Neon vert (#00ff9d), Plasma orange (#ff6b35)
-- **Polices** : Orbitron (titres), Share Tech Mono (code), Exo 2 (texte)
-- **Effets** : Scanlines, glow néon, HUD borders, gradients futuristes
-- **Animations** : Messages qui glissent, typing indicator, pulses, transitions fluides
+- **Palette de couleurs** : Papier chaud (#f3edde), Encre (#1c1811), Vermillon (#d1401f), Bleu Klein (#1f3fae)
+- **Polices** : Fraunces (titres, lettrines), Newsreader (corps de texte), IBM Plex Mono (labels, code)
+- **Effets** : Papier millimétré 28 px, grain SVG (feTurbulence), boutons « tampon d'encre » (ombre dure 3 px), modales à double filet imprimé
+- **Chat manuscrit** : messages utilisateur en note de marge vermillon italique, réponses de l'assistant en corps imprimé avec lettrine Fraunces
+- **Thèmes** : ÉDITION (défaut, papier chaud), NOCTURNE (encre chaude sombre), JOURNAL (papier froid, bleu Klein)
+- **Animations** : apparitions échelonnées (bannière « une », messages), masthead en glissement, respect de `prefers-reduced-motion`
 
 ### Responsive Design
 
-- **Desktop** : Header fixe, chat scrollable, panneaux latéraux (mémoire/archives)
-- **Mobile** : Menus collapsibles, boutons enlargis, layout adapté
-- **Breakpoints** : 768px (tablet), 480px (mobile)
+- **Desktop** : Header fixe, chat scrollable (colonne centrée 880 px), panneaux latéraux (mémoire/archives)
+- **Mobile** : Menus collapsibles, tailles fluides (`clamp()`), zones de sécurité Android (`env(safe-area-inset-*)`), hauteur dynamique (`100dvh`/`svh`)
+- **Zoom pinch réactivé** sur mobile (viewport sans `maximum-scale`, `viewport-fit=cover`)
 
-### Accessibilité
+### Accessibilité (couche avancée intégrée)
 
-- **Contrastes élevés** : Texte clair sur fond sombre
-- **Tailles adaptables** : Polices lisibles, boutons larges
-- **Feedback visuel** : Toasts colorés, status pills animées
+- **ARIA** : zone de chat annoncée (`role="log"`, `aria-live="polite"`), labels sur la saisie et le bouton d'envoi, `enterkeyhint="send"`
+- **Navigation clavier** : anneau `:focus-visible` visible, `Escape` ferme modales et menu mobile, raccourci `Ctrl/Cmd+K` pour focus la saisie
+- **Hors ligne** : bandeau d'information automatique (`role="status"`) en cas de perte de connexion
+- **Liens externes** : `rel="noopener noreferrer"` appliqué par défaut
+- **Mouvement réduit** : `prefers-reduced-motion` respecté (animations désactivées)
+- **Boutons tactiles** : hauteur minimale 42 px, `touch-action: manipulation`
 
 ---
 
