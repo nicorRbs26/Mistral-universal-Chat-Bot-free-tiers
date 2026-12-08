@@ -2002,6 +2002,22 @@ img, video, canvas { max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (hover: none) { .msg-actions { display: flex; } }
+
+/* ======= CENTRE DE CLÉS API ======= */
+.key-card { border: 1px solid var(--grid); background: var(--plate); border-radius: var(--r-lg); padding: 14px 16px; margin-bottom: 14px; }
+.key-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.key-card-head .field-label { margin: 0; }
+.key-status { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--wire); color: var(--text-dim); white-space: nowrap; }
+.key-status.ok { border-color: var(--success); color: var(--success); }
+.key-row { display: flex; gap: 8px; }
+.key-eye { background: var(--hull); border: var(--hud-border); color: var(--text-dim); width: 42px; min-height: 42px; border-radius: var(--r-lg); cursor: pointer; flex-shrink: 0; font-size: 15px; }
+.key-eye:hover { color: var(--cyan); border-color: var(--cyan); }
+.key-feedback { font-size: 11px; line-height: 1.6; margin-top: 7px; color: var(--text-dim); }
+.key-feedback.ok { color: var(--success); }
+.key-feedback.warn { color: #ffb020; }
+.key-feedback.err { color: var(--danger); }
+.key-feedback a { color: var(--cyan); }
+.key-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -2140,10 +2156,16 @@ img, video, canvas { max-width: 100%; }
     <div class="modal-body">
 
       <!-- FORMULAIRE -->
-      <div class="field-group">
-        <label class="field-label">🔑 Clé API Mistral</label>
-        <input type="password" class="field-input" id="api-key-input" placeholder="Collez votre clé ici…">
-        <div class="field-hint">Format : min. 20 caractères — ex. <code style="font-family:var(--font-mono);color:var(--text-code);font-size:11px">sk-xxxxxxxxxxxxxxxxxxxxxxxx</code></div>
+      <div class="key-card" id="mistral-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🔑 Clé API Mistral <em style="color:var(--text-dim);font-style:normal;font-size:10px">— requise pour les modèles Mistral</em></label>
+          <span class="key-status" id="mistral-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="api-key-input" placeholder="32 caractères alphanumériques — collez la cléentière…" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="mistral-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="mistral-key-feedback">Format attendu : 32 caractères alphanumériques, sans préfixe — obtenez-la gratuitement sur <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer">console.mistral.ai</a> → API Keys.</div>
       </div>
       <div class="btn-row" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:20px">
         <button class="btn-ghost" id="close-api-modal-2">Annuler</button>
@@ -2159,31 +2181,62 @@ img, video, canvas { max-width: 100%; }
         Les modèles <em>open-weights</em> (Llama, DeepSeek, GPT-OSS, Gemma…) ci-dessous passent par des fournisseurs à <strong>tier gratuit</strong> avec une API compatible OpenAI. Sélectionnez-les dans le menu de modèles après avoir collé la clé correspondante. Clé optionnelle : la clé Mistral seule suffit pour tous les modèles Mistral.
       </div>
 
-      <div class="field-group">
-        <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
-        <div style="display:flex;gap:8px">
-          <input type="password" class="field-input" id="groq-key-input" placeholder="gsk_…" style="flex:1">
-          <button class="btn-ghost" id="save-groq-key" style="flex-shrink:0">💾</button>
-          <button class="btn-ghost danger" id="delete-groq-key" style="flex-shrink:0">🗑</button>
+      <div class="key-card" id="groq-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="groq-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="groq-key-input" placeholder="gsk_… (commence par gsk_)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="groq-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="groq-key-feedback">Format attendu : commence par <code>gsk_</code> — recopiez la cléentière depuis console.groq.com/keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-groq-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-groq-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
         </div>
       </div>
 
-      <div class="field-group">
-        <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
-        <div style="display:flex;gap:8px">
-          <input type="password" class="field-input" id="openrouter-key-input" placeholder="sk-or-v1-…" style="flex:1">
-          <button class="btn-ghost" id="save-openrouter-key" style="flex-shrink:0">💾</button>
-          <button class="btn-ghost danger" id="delete-openrouter-key" style="flex-shrink:0">🗑</button>
+      <div class="key-card" id="openrouter-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="openrouter-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="openrouter-key-input" placeholder="sk-or-v1-… (commence par sk-or-v1-)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="openrouter-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="openrouter-key-feedback">Format attendu : commence par <code>sk-or-v1-</code> suivi de caractères hexadécimaux — recopiez la cléentière depuis openrouter.ai/settings/keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-openrouter-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-openrouter-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
         </div>
       </div>
 
-      <div class="field-group">
-        <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
-        <div style="display:flex;gap:8px">
-          <input type="password" class="field-input" id="cerebras-key-input" placeholder="csk-…" style="flex:1">
-          <button class="btn-ghost" id="save-cerebras-key" style="flex-shrink:0">💾</button>
-          <button class="btn-ghost danger" id="delete-cerebras-key" style="flex-shrink:0">🗑</button>
+      <div class="key-card" id="cerebras-key-card">
+        <div class="key-card-head">
+          <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="cerebras-key-status">NON CONFIGURÉE</span>
         </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="cerebras-key-input" placeholder="csk-… (commence par csk-)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="cerebras-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="cerebras-key-feedback">Format attendu : commence par <code>csk-</code> — recopiez la cléentière depuis cloud.cerebras.ai.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-cerebras-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-cerebras-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+        </div>
+      </div>
+
+      <!-- GUIDE RAPIDE -->
+      <div class="section-title">OBTENIR CHAQUE CLÉ — EN 30 SECONDES</div>
+      <div class="info-block" style="margin-bottom:14px">
+        <strong>🔑 Mistral</strong> — <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">console.mistral.ai</a> : créez un compte → « API Keys » → « Create new key » → copiez (32 caractères, affichée une seule fois).<br>
+        <strong>🦙 Groq</strong> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">console.groq.com/keys</a> : « Create API Key » → copiez (commence par <code>gsk_</code>).<br>
+        <strong>🐋 OpenRouter</strong> — <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">openrouter.ai/settings/keys</a> : « Create Key » → copiez (commence par <code>sk-or-v1-</code>).<br>
+        <strong>⚡ Cerebras</strong> — <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">cloud.cerebras.ai</a> : « API Keys » → « Create » → copiez (commence par <code>csk-</code>).<br>
+        <span style="color:var(--text-dim)">⚠️ Ne quittez pas la page sans copier la clé et ne la partagez jamais — chaque fournisseur permet de la révoquer et d'en créer une nouvelle gratuitement.</span>
       </div>
 
       <div class="success-block" style="margin-bottom:16px">
@@ -2438,7 +2491,7 @@ img, video, canvas { max-width: 100%; }
       <div class="wizard-subtitle">Votre IA personnelle, configurée selon votre vision.<br>Commençons par activer votre accès Mistral.</div>
       <div class="field-group">
         <label class="field-label">🔑 Clé API Mistral <span style="color:var(--danger)">*</span></label>
-        <input type="password" class="field-input" id="wizard-api-key" placeholder="Collez votre clé API Mistral ici…">
+        <input type="password" class="field-input" id="wizard-api-key" placeholder="32 caractères alphanumériques — collez la cléentière…">
         <div class="field-hint">Obtenez votre clé gratuite sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--cyan)">console.mistral.ai</a> → API Keys</div>
       </div>
       <div class="btn-row" style="border-top:none;padding-top:0">
@@ -2715,6 +2768,37 @@ const isValidApiKey = k => {
   const c = k.trim();
   if (c.length < 20) return false;
   return /^[A-Za-z0-9\-_]{20,}$/.test(c);
+};
+
+// ========== Validation temps réelle du format des clés API ==========
+const KEY_RULES = {
+  mistral:    { label: "Mistral",    prefix: "",         regex: /^[A-Za-z0-9]{32}$/,             hint: "32 caract\u00e8res alphanum\u00e9riques, sans pr\u00e9fixe" },
+  groq:       { label: "Groq",       prefix: "gsk_",      regex: /^gsk_[A-Za-z0-9\-_]{20,}$/,     hint: "commence par \u00ab gsk_ \u00bb" },
+  openrouter: { label: "OpenRouter", prefix: "sk-or-v1-", regex: /^sk-or-v1-[A-Za-z0-9\-_]{20,}$/, hint: "commence par \u00ab sk-or-v1- \u00bb" },
+  cerebras:   { label: "Cerebras",   prefix: "csk-",      regex: /^csk-[A-Za-z0-9\-_]{20,}$/,     hint: "commence par \u00ab csk- \u00bb" }
+};
+const validateKeyFormat = (p, raw) => {
+  const k = (raw || "").trim();
+  const r = KEY_RULES[p] || { label: p, prefix: "", regex: /^[A-Za-z0-9\-_]{20,}$/, hint: "20 caract\u00e8res minimum" };
+  if (!k) return { state: "empty", ok: false, msg: `Format attendu : ${r.hint}.` };
+  if (r.prefix && !k.startsWith(r.prefix)) return { state: "err", ok: false, msg: `❌ Format incorrect \u2014 les cl\u00e9s ${r.label} commencent toujours par \u00ab ${r.prefix} \u00bb. Recopiez la cl\u00e9 compl\u00e8te depuis ${PROVIDERS[p].docs}.` };
+  if (/\s/.test(k)) return { state: "err", ok: false, msg: `❌ La cl\u00e9 contient un espace \u2014 recopiez-la à nouveau sans espaces.` };
+  if (!r.regex.test(k)) {
+    if (k.length < 20) return { state: "warn", ok: false, msg: `⏳ La cl\u00e9 semble tronqu\u00e9e (${k.length} caract\u00e8res). ${r.label} : ${r.hint}.` };
+    if (p === "mistral" && /^[A-Za-z0-9\-_]{20,}$/.test(k)) return { state: "warn", ok: true, msg: `⚠️ Format inhabituel pour Mistral (attendu : 32 caract\u00e8res alphanum\u00e9riques). Enregistrement possible, mais v\u00e9rifiez la cl\u00e9 en cas d'erreur API.` };
+    return { state: "err", ok: false, msg: `❌ Caract\u00e8res inhabituels \u2014 une cl\u00e9 ${r.label} ne contient que lettres, chiffres, tirets et underscores.` };
+  }
+  return { state: "valid", ok: true, msg: `✔ Format valide \u2014 cliquez sur ENREGISTRER pour l'activer.` };
+};
+const updateKeyBadge = (p, inputEl) => {
+  const badge = document.getElementById(p + "-key-status");
+  if (!badge) return;
+  const stored = p === "mistral" ? (state.apiKey || "") : (state.providerKeys[p] || "");
+  const current = inputEl ? inputEl.value.trim() : "";
+  const shown = current || stored;
+  if (!shown) { badge.textContent = "NON CONFIGUR\u00c9E"; badge.className = "key-status"; return; }
+  badge.textContent = `CONFIGUR\u00c9E \u00b7\u00b7\u00b7\u00b7${shown.slice(-4)}`;
+  badge.className = "key-status ok";
 };
 
 // ════════════════════════════════════════
@@ -4172,7 +4256,10 @@ function bindEvents() {
     if (state.apiKey) {
       // Pre-fill with current key (masked display via type=password)
       $("#api-key-input").value = state.apiKey;
+      if ($("#mistral-key-feedback")) { $("#mistral-key-feedback").className = "key-feedback"; $("#mistral-key-feedback").innerHTML = "Clé enregistrée localement — collez une nouvelle clé pour la remplacer."; }
     }
+    updateKeyBadge("mistral", $("#api-key-input"));
+    ["groq", "openrouter", "cerebras"].forEach(p => updateKeyBadge(p, null));
     $("#api-modal").classList.add("active");
   };
   const closeApiModal = () => $("#api-modal").classList.remove("active");
@@ -4182,8 +4269,10 @@ function bindEvents() {
 
   $("#save-api-key").onclick = () => {
     const k = $("#api-key-input").value.trim();
-    if (!isValidApiKey(k)) {
-      toast("Clé invalide — min. 20 caractères alphanumériques", "error");
+    const v = validateKeyFormat("mistral", k);
+    if (!v.ok) {
+      toast("Clé Mistral refusée : " + v.msg.replace(/<[^>]+>/g, ""), "error");
+      mistralRefresh();
       return;
     }
     persistApiKey(k);
@@ -4191,6 +4280,9 @@ function bindEvents() {
     $("#api-status").innerHTML = '<span class="status-dot"></span>ONLINE';
     $("#api-status").className = "status-pill active";
     if ($("#api-status-mob")) { $("#api-status-mob").innerHTML = '<span class="status-dot"></span>ONLINE'; $("#api-status-mob").className = "status-pill active"; }
+    $("#api-key-input").value = "";
+    updateKeyBadge("mistral", null);
+    if ($("#mistral-key-feedback")) { $("#mistral-key-feedback").className = "key-feedback ok"; $("#mistral-key-feedback").innerHTML = "✔ Clé Mistral enregistrée localement — vos modèles Mistral sont actifs."; }
     closeApiModal();
     toast("Clé API activée — persistante localement !", "success");
     // If no AI config, show wizard step 2
@@ -4203,37 +4295,70 @@ function bindEvents() {
       clearApiKey("mistral_api_key");
       state.apiKey = null;
       $("#api-key-input").value = "";
+      updateKeyBadge("mistral", null);
+      mistralRefresh();
       $("#api-status").innerHTML = '<span class="status-dot"></span>OFFLINE';
       $("#api-status").className = "status-pill";
       toast("Clé API supprimée", "success");
     };
   }
 
-  // Clés fournisseurs open source (Groq, OpenRouter, Cerebras)
+  // Clés fournisseurs open source (Groq, OpenRouter, Cerebras) + validation temps réel
   const initProviderKey = (p, label) => {
     const input = $(`#${p}-key-input`);
     if (!input) return;
     input.value = state.providerKeys[p] || "";
+    const fb = $(`#${p}-key-feedback`);
     const save = $("#save-" + p + "-key");
     const del = $("#delete-" + p + "-key");
+    const eye = $(`#${p}-key-eye`);
+    const refresh = () => {
+      const v = validateKeyFormat(p, input.value);
+      if (fb) { fb.className = "key-feedback " + (v.state === "valid" ? "ok" : v.state === "err" ? "err" : v.state === "warn" ? "warn" : ""); fb.innerHTML = v.msg; }
+    };
+    input.addEventListener("input", refresh);
+    if (eye) eye.onclick = () => { input.type = input.type === "password" ? "text" : "password"; eye.textContent = input.type === "password" ? "👁" : "🙈"; };
+    refresh();
+    updateKeyBadge(p, null);
     if (save) save.onclick = () => {
       const k = input.value.trim();
-      if (!isValidApiKey(k)) { toast(`${label} : clé invalide (min. 20 caractères)`, "error"); return; }
+      const v = validateKeyFormat(p, k);
+      if (!v.ok) { toast(`Clé ${label} refusée : ${v.msg.replace(/<[^>]+>/g, "")}`, "error"); refresh(); return; }
       setProviderKey(p, k);
       state.providerKeys[p] = k;
-      toast(`Clé ${label} activée`, "success");
+      input.value = "";
+      if (fb) { fb.className = "key-feedback ok"; fb.innerHTML = `✔ Clé ${label} enregistrée localement — sélectionnez un modèle ${label} dans le sélecteur de modèles.`; }
+      updateKeyBadge(p, null);
+      toast(`Clé ${label} activée — stockage local uniquement.`, "success");
     };
     if (del) del.onclick = () => {
       if (!confirm(`Supprimer la clé ${label} ?`)) return;
       clearProviderKey(p);
       state.providerKeys[p] = null;
       input.value = "";
-      toast(`Clé ${label} supprimée`, "success");
+      refresh();
+      updateKeyBadge(p, null);
+      toast(`Clé ${label} supprimée du stockage local.`, "success");
     };
   };
   initProviderKey('groq', 'Groq');
   initProviderKey('openrouter', 'OpenRouter');
   initProviderKey('cerebras', 'Cerebras');
+
+  // Validation temps réelle de la clé Mistral (méme logique que les fournisseurs)
+  const mistralInput = $("#api-key-input");
+  const mistralFb = $("#mistral-key-feedback");
+  const mistralRefresh = () => {
+    if (!mistralInput) return;
+    const v = validateKeyFormat("mistral", mistralInput.value);
+    if (mistralFb) { mistralFb.className = "key-feedback " + (v.state === "valid" ? "ok" : v.state === "err" ? "err" : v.state === "warn" ? "warn" : ""); mistralFb.innerHTML = v.msg; }
+    updateKeyBadge("mistral", mistralInput);
+  };
+  if (mistralInput) {
+    mistralInput.addEventListener("input", mistralRefresh);
+    const mistralEye = $("#mistral-key-eye");
+    if (mistralEye) mistralEye.onclick = () => { mistralInput.type = mistralInput.type === "password" ? "text" : "password"; mistralEye.textContent = mistralInput.type === "password" ? "👁" : "🙈"; };
+  }
 
   // Agent Modal
   const openAgentModal = async () => {

@@ -131,6 +131,39 @@ En plus de Mistral, VOANH AI intègre **10 modèles open source (open-weights)**
 
 > 💡 La clé Mistral reste la clé principale (wizard + agents auto-générés). Les clés Groq/OpenRouter/Cerebras sont **optionnelles** : chaque modèle n'utilise que la clé de son propre fournisseur, jamais transmise ailleurs.
 
+## 🔑 Gestion des Clés API — Centre de Clés Intégré
+
+La modale « ⬛ ACTIVATION API » est un véritable centre de gestion des clés :
+
+### Validation en temps réel du format
+
+Dès la saisie, chaque clé est validée selon le format officiel de son fournisseur :
+
+| Fournisseur | Format attendu | Exemple |
+|---|---|---|
+| Mistral AI | 32 caractères alphanumériques, sans préfixe | `4bC9xW2y…` (32) |
+| Groq | Commence par `gsk_` | `gsk_abc123…` |
+| OpenRouter | Commence par `sk-or-v1-` | `sk-or-v1-0fa7…` |
+| Cerebras | Commence par `csk-` | `csk-9m2x…` |
+
+Messages pédagogiques en direct : préfixe incorrect, clé tronquée, espace accidentel, caractères inhabituels — avec la marche à suivre pour corriger.
+
+### Badges d'état et masquage
+
+- **Badge par fournisseur** : `NON CONFIGURÉE` ou `CONFIGURÉE ····1234` (seuls les 4 derniers caractères sont affichés)
+- **Bouton œil** 👁 : afficher/masquer la clé pendant la saisie (champ `type=password` par défaut)
+- **Suppression** avec confirmation, badge remis à zéro
+
+### Stockage 100% local
+
+Chaque clé est stockée séparément dans le `localStorage` du navigateur (`voanh_mistral_api_key`, `voanh_groq_api_key`, `voanh_openrouter_api_key`, `voanh_cerebras_api_key`), sans cookie, et n'est jamais transmise ailleurs qu'au fournisseur correspondant.
+
+### Guide intégré
+
+La modale contient la procédure d'obtention de chaque clé (30 secondes par fournisseur), les liens directs vers les consoles, et les quotas du free tier Mistral.
+
+---
+
 ## 🏠 Avantages du Local (100% Navigateur)
 
 ### 🔒 Confidentialité Maximale
