@@ -162,6 +162,36 @@ Chaque clé est stockée séparément dans le `localStorage` du navigateur (`voa
 
 La modale contient la procédure d'obtention de chaque clé (30 secondes par fournisseur), les liens directs vers les consoles, et les quotas du free tier Mistral.
 
+### Test de clé en un clic
+
+Chaque carte dispose d'un bouton **🔎 TESTER** qui interroge l'endpoint `/v1/models` du fournisseur avec votre clé et affiche le résultat immédiatement : ✔ clé acceptée (nombre de modèles disponibles), ✖ clé refusée (HTTP 401/403), ⏳ quota atteint (429), ou fournisseur injoignable.
+
+---
+
+## 🛡️ Fiabilité & Partages
+
+### Requêtes robustes
+
+- **Délai d'attente de 60 s** par requête : si un fournisseur ne répond pas, l'attente est interrompue automatiquement avec un message clair (« Délai dépassé — {Fournisseur} ne répond pas ») au lieu de tourner indéfiniment
+- **Retry exponentiel** conservé sur les erreurs 429/5xx et les coupures réseau (1 s → 2 s → 4 s)
+- **Anti-spam d'envoi** : un délai doux de ~1,2 s entre deux envois, avec un message pédagogique — votre saisie est conservée
+
+### File d'attente hors-ligne
+
+Si vous envoyez un message sans connexion, il est mis en file d'attente locale (`voanh_pending_queue`, jusqu'à 20 messages) et envoyé automatiquement au retour du réseau. Un indicateur d'état hors-ligne est affiché en permanence.
+
+### Partage Discord / Slack
+
+Chaque réponse de l'assistant dispose d'un bouton **⤴ PARTAGER** : renseignez une fois l'URL d'un webhook Discord ou Slack dans la modale ⬛ CLÉ API (validée et stockée localement), puis partagez la réponse en un clic (tronquée à 1 900 caractères pour respecter les limites des deux plateformes).
+
+### Accessibilité & performance
+
+- **Focus trap clavier** dans toutes les modales (Tab cyclique, focus restauré à la fermeture)
+- **Contrastes AA** : le vermillon texte passe à 5,36:1 sur papier (token `--cyan-text`)
+- **Performance** : `preconnect` vers les CDN de polices, `content-visibility: auto` sur les messages longs
+
+La checklist complète de pré-lancement (responsive 320→1440 px, Core Web Vitals, WCAG AA, états d'erreur) est documentée dans [docs/QUALITY.md](docs/QUALITY.md).
+
 ---
 
 ## 🏠 Avantages du Local (100% Navigateur)

@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai https://api.groq.com https://openrouter.ai https://api.cerebras.ai; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai https://api.groq.com https://openrouter.ai https://api.cerebras.ai https://discord.com https://hooks.slack.com; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>VOANH AI — Votre Intelligence Artificielle Personnelle</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════════════════════════════════
@@ -2016,8 +2018,17 @@ img, video, canvas { max-width: 100%; }
 .key-feedback.ok { color: var(--success); }
 .key-feedback.warn { color: #ffb020; }
 .key-feedback.err { color: var(--danger); }
-.key-feedback a { color: var(--cyan); }
+.key-feedback a { color: var(--cyan-text); }
 .key-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+/* ======= CONTRASTES WCAG AA + PERF RENDU ======= */
+:root { --cyan-text: #b03415; }
+[data-theme="midnight"] { --cyan-text: #e8683f; }
+[data-theme="light"] { --cyan-text: #1f3fae; }
+.key-docs-link { color: var(--cyan-text); font-size: 10px; }
+.modal-body a, .info-block a, .step-list a { color: var(--cyan-text); }
+.section-title { color: var(--cyan-text); }
+.message { content-visibility: auto; contain-intrinsic-size: auto 140px; }
 </style>
 </head>
 <body>
@@ -2166,6 +2177,9 @@ img, video, canvas { max-width: 100%; }
           <button class="key-eye" id="mistral-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
         </div>
         <div class="key-feedback" id="mistral-key-feedback">Format attendu : 32 caractères alphanumériques, sans préfixe — obtenez-la gratuitement sur <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer">console.mistral.ai</a> → API Keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="mistral-test-key" style="flex-shrink:0">🔍 TESTER LA CLÉ</button>
+        </div>
       </div>
       <div class="btn-row" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:20px">
         <button class="btn-ghost" id="close-api-modal-2">Annuler</button>
@@ -2183,7 +2197,7 @@ img, video, canvas { max-width: 100%; }
 
       <div class="key-card" id="groq-key-card">
         <div class="key-card-head">
-          <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
           <span class="key-status" id="groq-key-status">NON CONFIGURÉE</span>
         </div>
         <div class="key-row">
@@ -2194,12 +2208,13 @@ img, video, canvas { max-width: 100%; }
         <div class="key-actions">
           <button class="btn-ghost" id="save-groq-key" style="flex-shrink:0">💾 ENREGISTRER</button>
           <button class="btn-ghost danger" id="delete-groq-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="groq-test-key" style="flex-shrink:0">🔍 TESTER</button>
         </div>
       </div>
 
       <div class="key-card" id="openrouter-key-card">
         <div class="key-card-head">
-          <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
           <span class="key-status" id="openrouter-key-status">NON CONFIGURÉE</span>
         </div>
         <div class="key-row">
@@ -2210,12 +2225,13 @@ img, video, canvas { max-width: 100%; }
         <div class="key-actions">
           <button class="btn-ghost" id="save-openrouter-key" style="flex-shrink:0">💾 ENREGISTRER</button>
           <button class="btn-ghost danger" id="delete-openrouter-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="openrouter-test-key" style="flex-shrink:0">🔍 TESTER</button>
         </div>
       </div>
 
       <div class="key-card" id="cerebras-key-card">
         <div class="key-card-head">
-          <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+          <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
           <span class="key-status" id="cerebras-key-status">NON CONFIGURÉE</span>
         </div>
         <div class="key-row">
@@ -2226,22 +2242,33 @@ img, video, canvas { max-width: 100%; }
         <div class="key-actions">
           <button class="btn-ghost" id="save-cerebras-key" style="flex-shrink:0">💾 ENREGISTRER</button>
           <button class="btn-ghost danger" id="delete-cerebras-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="cerebras-test-key" style="flex-shrink:0">🔍 TESTER</button>
         </div>
       </div>
 
       <!-- GUIDE RAPIDE -->
       <div class="section-title">OBTENIR CHAQUE CLÉ — EN 30 SECONDES</div>
       <div class="info-block" style="margin-bottom:14px">
-        <strong>🔑 Mistral</strong> — <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">console.mistral.ai</a> : créez un compte → « API Keys » → « Create new key » → copiez (32 caractères, affichée une seule fois).<br>
-        <strong>🦙 Groq</strong> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">console.groq.com/keys</a> : « Create API Key » → copiez (commence par <code>gsk_</code>).<br>
-        <strong>🐋 OpenRouter</strong> — <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">openrouter.ai/settings/keys</a> : « Create Key » → copiez (commence par <code>sk-or-v1-</code>).<br>
-        <strong>⚡ Cerebras</strong> — <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">cloud.cerebras.ai</a> : « API Keys » → « Create » → copiez (commence par <code>csk-</code>).<br>
+        <strong>🔑 Mistral</strong> — <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">console.mistral.ai</a> : créez un compte → « API Keys » → « Create new key » → copiez (32 caractères, affichée une seule fois).<br>
+        <strong>🦙 Groq</strong> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">console.groq.com/keys</a> : « Create API Key » → copiez (commence par <code>gsk_</code>).<br>
+        <strong>🐋 OpenRouter</strong> — <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">openrouter.ai/settings/keys</a> : « Create Key » → copiez (commence par <code>sk-or-v1-</code>).<br>
+        <strong>⚡ Cerebras</strong> — <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">cloud.cerebras.ai</a> : « API Keys » → « Create » → copiez (commence par <code>csk-</code>).<br>
         <span style="color:var(--text-dim)">⚠️ Ne quittez pas la page sans copier la clé et ne la partagez jamais — chaque fournisseur permet de la révoquer et d'en créer une nouvelle gratuitement.</span>
       </div>
 
       <div class="success-block" style="margin-bottom:16px">
         <strong>🔒 Persistance locale</strong><br>
         Toutes les clés (Mistral, Groq, OpenRouter, Cerebras) sont stockées uniquement dans le stockage local de votre navigateur (aucun cookie) et ne sont envoyées qu'au fournisseur correspondant.
+      </div>
+
+      <!-- WEBHOOK DE PARTAGE -->
+      <div class="field-group">
+        <label class="field-label">⤴ Webhook de partage — Discord ou Slack <em style="color:var(--text-dim);font-style:normal;font-size:10px">(optionnel)</em></label>
+        <div style="display:flex;gap:8px">
+          <input type="url" class="field-input" id="share-webhook-input" placeholder="https://discord.com/api/webhooks/… ou https://hooks.slack.com/…" style="flex:1">
+          <button class="btn-ghost" id="save-share-webhook" style="flex-shrink:0">💾</button>
+        </div>
+        <div class="field-hint">Active le bouton « ⤴ PARTAGER » sur les réponses de l'IA. L'URL reste dans votre navigateur.</div>
       </div>
 
       <!-- SÉPARATEUR -->
@@ -2274,7 +2301,7 @@ img, video, canvas { max-width: 100%; }
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--text-dim);text-align:center">
-        Documentation officielle : <a href="https://docs.mistral.ai" target="_blank" style="color:var(--cyan)">docs.mistral.ai</a>
+        Documentation officielle : <a href="https://docs.mistral.ai" target="_blank" class="key-docs-link">docs.mistral.ai</a>
       </div>
     </div>
   </div>
@@ -2698,10 +2725,10 @@ const DB_VERSION = 3;
 // FOURNISSEURS — modèles open source sur tiers gratuits (API compatibles OpenAI)
 // ═══════════════════════════════════════════════════════════════
 const PROVIDERS = {
-  mistral:    { label: "Mistral AI",  endpoint: "https://api.mistral.ai/v1/chat/completions",     docs: "https://console.mistral.ai" },
-  groq:       { label: "Groq",        endpoint: "https://api.groq.com/openai/v1/chat/completions", docs: "https://console.groq.com/keys" },
-  openrouter: { label: "OpenRouter",  endpoint: "https://openrouter.ai/api/v1/chat/completions",   docs: "https://openrouter.ai/settings/keys" },
-  cerebras:   { label: "Cerebras",    endpoint: "https://api.cerebras.ai/v1/chat/completions",     docs: "https://cloud.cerebras.ai" }
+  mistral:    { label: "Mistral AI",  endpoint: "https://api.mistral.ai/v1/chat/completions",      modelsUrl: "https://api.mistral.ai/v1/models",      docs: "https://console.mistral.ai" },
+  groq:       { label: "Groq",        endpoint: "https://api.groq.com/openai/v1/chat/completions", modelsUrl: "https://api.groq.com/openai/v1/models", docs: "https://console.groq.com/keys" },
+  openrouter: { label: "OpenRouter",  endpoint: "https://openrouter.ai/api/v1/chat/completions",   modelsUrl: "https://openrouter.ai/api/v1/models",   docs: "https://openrouter.ai/settings/keys" },
+  cerebras:   { label: "Cerebras",    endpoint: "https://api.cerebras.ai/v1/chat/completions",     modelsUrl: "https://api.cerebras.ai/v1/models",     docs: "https://cloud.cerebras.ai" }
 };
 
 let state = {
@@ -2935,6 +2962,82 @@ window.saveToMemory = async ts => {
   toast("Ajouté à la mémoire globale", "success");
 };
 
+// ========== Health check clé : TESTER la clé + connectivité auprès du fournisseur ==========
+window.testProviderKey = async (p) => {
+  const btn = document.getElementById(p + '-test-key');
+  const fb = document.getElementById(p + '-key-feedback');
+  const prov = PROVIDERS[p];
+  if (!prov) return;
+  const key = p === 'mistral' ? (state.apiKey || '') : (state.providerKeys[p] || '');
+  const showErr = (cls, msg) => { if (fb) { fb.className = 'key-feedback ' + cls; fb.innerHTML = msg; } };
+  if (!key) { showErr('err', `❌ Aucune clé à tester — enregistrez d'abord une clé ${prov.label}.`); return; }
+  if (!navigator.onLine) { showErr('err', `❌ Hors ligne — impossible de tester la clé, vérifiez votre connexion.`); return; }
+  if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = `⏳ TEST…`; }
+  try {
+    const res = await fetch(prov.modelsUrl, { headers: { 'Authorization': `Bearer ${key}` } });
+    if (res.ok) {
+      let n = 0;
+      try { const j = await res.json(); n = (j.data || []).length; } catch(err) {}
+      showErr('ok', `✔ Clé acceptée par ${prov.label}${n ? ` — ${n} modèles disponibles.` : '.'}`);
+      toast(`Clé ${prov.label} valide — connexion confirmée.`, 'success');
+    } else if (res.status === 401 || res.status === 403) {
+      showErr('err', `❌ Clé refusée par ${prov.label} (HTTP ${res.status}) — vérifiez qu'elle est complète et active sur ${prov.docs}.`);
+      toast(`Clé ${prov.label} refusée (HTTP ${res.status}).`, 'error');
+    } else if (res.status === 429) {
+      showErr('warn', `⏳ Clé acceptée mais quota atteint (429) — réessayez dans un instant.`);
+    } else {
+      showErr('err', `❌ ${prov.label} a répondu HTTP ${res.status} — réessayez plus tard.`);
+    }
+  } catch(err) {
+    showErr('err', `❌ ${prov.label} injoignable — vérifiez votre connexion puis recommencez.`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || `🔍 TESTER`; }
+  }
+};
+
+// ========== Partage d'une réponse vers webhook Discord/Slack ==========
+window.shareMsg = async ts => {
+  const el = document.getElementById('mc-' + ts);
+  if (!el) return;
+  let url = "";
+  try { url = localStorage.getItem('voanh_share_webhook') || ""; } catch(err) {}
+  if (url && !/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(url)) {
+    try { localStorage.removeItem('voanh_share_webhook'); } catch(err) {}
+    url = "";
+    toast("Webhook enregistré invalide — resaisissez une URL discord.com ou hooks.slack.com.", "error");
+  }
+  if (!url) {
+    url = (prompt(`URL de webhook Discord ou Slack (elle sera enregistrée dans ce navigateur) :`) || "").trim();
+    if (!url) return;
+    if (!/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(url)) { toast("URL invalide — utilisez un webhook discord.com ou hooks.slack.com.", "error"); return; }
+    try { localStorage.setItem('voanh_share_webhook', url); } catch(err) {}
+  }
+  const text = (el.innerText || el.textContent || "").slice(0, 1900);
+  const isDiscord = url.includes("discord.com");
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isDiscord ? { content: "**VOANH AI**\n" + text } : { text: "*VOANH AI*\n" + text }) });
+    if (res.ok) toast(`Réponse partagée vers ${isDiscord ? "Discord" : "Slack"} !`, "success");
+    else toast(`Échec du partage (HTTP ${res.status}) — vérifiez l'URL du webhook.`, "error");
+  } catch(err) { toast("Partage impossible — vérifiez l'URL du webhook et votre connexion.", "error"); }
+};
+
+// ========== File d'attente hors-ligne : envoi automatique au retour de la connexion ==========
+const flushOfflineQueue = async () => {
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem('voanh_pending_queue') || '[]'); } catch(err) {}
+  if (!q.length || !navigator.onLine) return;
+  try { localStorage.removeItem('voanh_pending_queue'); } catch(err) {}
+  toast(`${q.length} message${q.length > 1 ? 's' : ''} en attente — envoi en cours…`, 'success');
+  state._skipThrottle = true;
+  for (const item of q) {
+    if (!item || !item.content) continue;
+    $("#user-input").value = item.content;
+    try { await _sendMessageOriginal(); } catch(err) {}
+  }
+  state._skipThrottle = false;
+};
+window.addEventListener('online', () => { flushOfflineQueue(); });
+
 // ════════════════════════════════════════
 // ═══════════════════════════════════════════════════════════════
 // MARKDOWN (échappement HTML d'abord, puis formatage — pas d'injection)
@@ -2994,7 +3097,7 @@ function renderMarkdown(text) {
 // ═══════════════════════════════════════════════════════════════
 // APPEL API MUTUALISÉ — retry exponentiel sur 429 / 5xx / réseau
 // ═══════════════════════════════════════════════════════════════
-async function chatRequest(payload, { retries = 2 } = {}) {
+async function chatRequest(payload, { retries = 2, timeoutMs = 60000 } = {}) {
   const providerKey = providerForModel(payload.model);
   const provider = PROVIDERS[providerKey] || PROVIDERS.mistral;
   const apiKey = getActiveKey(payload.model);
@@ -3003,6 +3106,8 @@ async function chatRequest(payload, { retries = 2 } = {}) {
   }
   let lastErrMsg = "Erreur réseau";
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
       const res = await fetch(provider.endpoint, {
         method: "POST",
@@ -3011,8 +3116,10 @@ async function chatRequest(payload, { retries = 2 } = {}) {
           "Content-Type": "application/json",
           ...(providerKey === 'openrouter' ? { "HTTP-Referer": location.origin, "X-Title": "VOANH AI" } : {})
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        ...(controller ? { signal: controller.signal } : {})
       });
+      if (timer) clearTimeout(timer);
       if (res.ok) return res;
       const errText = await res.text();
       let errMsg = errText.slice(0, 300);
@@ -3024,6 +3131,12 @@ async function chatRequest(payload, { retries = 2 } = {}) {
       }
       throw new Error(errMsg);
     } catch(e) {
+      if (timer) clearTimeout(timer);
+      if (e && e.name === "AbortError") {
+        const terr = new Error(`Délai dépassé (${Math.round(timeoutMs / 1000)} s) — ${provider.label} ne répond pas. Vérifiez votre connexion puis réessayez.`);
+        if (attempt < retries) { lastErrMsg = terr.message; await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt))); continue; }
+        throw terr;
+      }
       const retryable = e instanceof TypeError;
       if (retryable && attempt < retries) {
         await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
@@ -3060,6 +3173,7 @@ function renderMessages() {
     const msgId = m.ts || Date.now();
     const memoBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="saveToMemory(' + msgId + ')">⬡ MÉMO</button>' : '';
     const printBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="window.print()">🖨 PDF</button>' : '';
+    const shareBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="shareMsg(' + msgId + ')">⤴ PARTAGER</button>' : '';
     const ratingHtml = m.role === 'assistant' ? `<div class="msg-rating"><span class="rating-label">QUALITÉ</span>${[1,2,3,4,5].map(s => `<button class="rating-star${(m.rating||0)>=s?' active':''}" onclick="rateMessage(${msgId},${s})">★</button>`).join('')}</div>` : '';
     const imgHtml = m.imageData ? `<div class="msg-image"><img src="${m.imageData}" alt="Image jointe" loading="lazy"></div>` : '';
     const audioHtml = m.audioName ? `<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);margin-top:4px">🎵 ${m.audioName}</div>` : '';
@@ -3076,6 +3190,7 @@ function renderMessages() {
         <button class="msg-action-btn" onclick="copyMsg(${msgId})">⎘ COPIER</button>
         ${memoBtn}
         ${printBtn}
+        ${shareBtn}
       </div>`;
     c.appendChild(div);
   });
@@ -3256,11 +3371,24 @@ async function loadChat(id) {
 async function _sendMessageOriginal() {
   const txt = $("#user-input").value.trim();
   if (!txt) return;
+  if (!state._skipThrottle && Date.now() - (state._lastSendTs || 0) < 1200) {
+    toast(`Un instant — attendez ~1 seconde entre deux envois.`, "error");
+    return;
+  }
+  state._lastSendTs = Date.now();
   const activeModelId0 = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
   if (!getActiveKey(activeModelId0)) {
     const p = PROVIDERS[providerForModel(activeModelId0)] || PROVIDERS.mistral;
     toast(`Configurez votre clé API ${p.label} d'abord (gratuit : ${p.docs})`, "error");
     $("#api-modal").classList.add("active");
+    return;
+  }
+  if (!navigator.onLine) {
+    try {
+      const q = JSON.parse(localStorage.getItem('voanh_pending_queue') || '[]');
+      if (q.length < 20) { q.push({ content: txt, ts: now() }); localStorage.setItem('voanh_pending_queue', JSON.stringify(q)); }
+    } catch(err) {}
+    toast(`Hors ligne — message mis en file d'attente, envoi automatique au retour de la connexion.`, "error");
     return;
   }
 
@@ -4318,6 +4446,8 @@ function bindEvents() {
     };
     input.addEventListener("input", refresh);
     if (eye) eye.onclick = () => { input.type = input.type === "password" ? "text" : "password"; eye.textContent = input.type === "password" ? "👁" : "🙈"; };
+    const test = $("#" + p + "-test-key");
+    if (test) test.onclick = () => window.testProviderKey(p);
     refresh();
     updateKeyBadge(p, null);
     if (save) save.onclick = () => {
@@ -4359,6 +4489,20 @@ function bindEvents() {
     const mistralEye = $("#mistral-key-eye");
     if (mistralEye) mistralEye.onclick = () => { mistralInput.type = mistralInput.type === "password" ? "text" : "password"; mistralEye.textContent = mistralInput.type === "password" ? "👁" : "🙈"; };
   }
+  const mistralTest = $("#mistral-test-key");
+  if (mistralTest) mistralTest.onclick = () => window.testProviderKey('mistral');
+
+  // Webhook de partage (Discord/Slack) : chargement + enregistrement local
+  try { $("#share-webhook-input").value = localStorage.getItem('voanh_share_webhook') || ""; } catch(err) {}
+  if ($("#save-share-webhook")) $("#save-share-webhook").onclick = () => {
+    const u = $("#share-webhook-input").value.trim();
+    if (u && !/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(u)) { toast("URL invalide \u2014 utilisez un webhook discord.com ou hooks.slack.com.", "error"); return; }
+    try { if (u) localStorage.setItem('voanh_share_webhook', u); else localStorage.removeItem('voanh_share_webhook'); } catch(err) {}
+    toast(u ? "Webhook de partage enregistr\u00e9 localement." : "Webhook de partage supprim\u00e9.", "success");
+  };
+
+  // File d'attente hors-ligne : vidage au démarrage si connecté
+  if (navigator.onLine) { try { flushOfflineQueue(); } catch(err) {} }
 
   // Agent Modal
   const openAgentModal = async () => {
@@ -4708,6 +4852,34 @@ function bindEvents() {
       const link = event.target.closest?.('a[target="_blank"]');
       if (link) link.rel = 'noopener noreferrer';
     }, true);
+
+    // Focus trap dans les modales + retour du focus à la fermeture (navigation clavier).
+    let modalPrevFocus = null;
+    let modalIsOpen = false;
+    const focusables = modal => Array.from(modal.querySelectorAll('button, input, textarea, select, a[href]')).filter(el => !el.disabled);
+    new MutationObserver(() => {
+      const active = document.querySelector('.modal-overlay.active');
+      if (active && !modalIsOpen) {
+        modalIsOpen = true;
+        modalPrevFocus = document.activeElement;
+        setTimeout(() => { const f = focusables(active)[0]; if (f) f.focus(); }, 0);
+      } else if (!active && modalIsOpen) {
+        modalIsOpen = false;
+        if (modalPrevFocus && modalPrevFocus.focus) modalPrevFocus.focus();
+        modalPrevFocus = null;
+      }
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !modalIsOpen) return;
+      const active = document.querySelector('.modal-overlay.active');
+      if (!active) return;
+      const els = focusables(active);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      else if (!active.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    });
 
     console.info('[VOANH ADVANCED] Couche responsive et accessibilité chargée.');
   };
