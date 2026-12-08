@@ -18,14 +18,17 @@ Contrairement aux chatbots basiques, VOANH AI intègre des fonctionnalités avan
 
 2. **Intégration Native Mistral AI**
    - Appel direct à l'API `https://api.mistral.ai/v1/chat/completions`
-   - Support de **20+ modèles Mistral** (Omega, Zenith, Codestral, Devstral, Pixtral, Voxtral, etc.)
-   - Gestion intelligente des tokens et du contexte (jusqu'à 375K tokens)
-   - Températures adaptatives par modèle (0.42 à 1.44)
+   - Support de **15+ modèles Mistral** (Large, Medium, Codestral, Devstral, Ministral, Magistral, Pixtral, Voxtral, etc.)
+   - Gestion intelligente des tokens et du contexte (jusqu'à 256K tokens pour Codestral)
+   - **Réponses en streaming** (SSE) : le texte s'affiche au fur et à mesure de la génération
+   - **Rendu Markdown** des réponses (titres, gras, listes, blocs de code, liens) avec échappement HTML sécurisé
+   - **Retry automatique avec backoff exponentiel** sur les erreurs 429 (quota) et 5xx
+   - Températures adaptatives par modèle (0.42 à 0.48)
 
 3. **Système de Mémoire Globale Persistante**
    - Base de données IndexedDB (`VOANH_AI_DB`) avec 4 stores : `chats`, `agents`, `global_memory`, `settings`
    - La mémoire n'est pas limitée au contexte de conversation : elle persiste entre les sessions
-   - Recherche sémantique simplifiée par mots-clés et tags
+   - Recherche par mots-clés et tags (scoring pondéré par importance)
    - Chaque message peut être sauvegardé manuellement dans la mémoire globale
 
 4. **Génération Automatique d'Agents par IA**
@@ -35,7 +38,7 @@ Contrairement aux chatbots basiques, VOANH AI intègre des fonctionnalités avan
    - Les agents sont stockés localement et peuvent être modifiés, dupliqués, exportés
 
 5. **Sécurité & Confidentialité Totales**
-   - La clé API Mistral est stockée dans un **cookie sécurisé (365 jours)** + localStorage en fallback
+   - La clé API Mistral est stockée dans le **localStorage de votre navigateur uniquement** (aucun cookie, aucune transmission à un tiers)
    - **Aucune donnée ne transite vers des serveurs tiers** — uniquement vers `api.mistral.ai`
    - Toutes les conversations, agents et mémoires restent sur votre navigateur
 
@@ -93,7 +96,7 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
 
 1. **Étape 1** : Saisissez votre clé API Mistral
    - La clé est validée (min. 20 caractères)
-   - Stockée dans un cookie + localStorage
+   - Stockée dans le localStorage du navigateur  (purge automatique de tout cookie hérité d'une version antérieure)
    - Statut "ONLINE" affiché immédiatement
 
 2. **Étape 2** : Personnalisez votre IA
@@ -141,17 +144,18 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
 ### 🧠 Modèles Haute Performance
 | Modèle | Force Principale | Contexte | Usage Recommandé |
 |--------|------------------|----------|------------------|
-| **Mistral Omega (Large)** | Raisonnement complexe | 4M tokens | Analyses profondes, code avancé |
-| **Mistral Zenith (Medium)** | Ratio qualité/vitesse | 375K tokens | Usage quotidien polyvalent |
-| **Codestral / Devstral** | Génération de code | 4M tokens | Développement, debugging |
-| **Pixtral** | Vision par ordinateur | 4M tokens | Analyse d'images, OCR |
-| **Voxtral** | Traitement audio | 4M tokens | Transcription, analyse sonore |
-| **Mistral Flash (Small)** | Rapidité extrême | 4M tokens | Réponses instantanées |
+| **Mistral Large** (`mistral-large-latest`) | Raisonnement complexe | 128K tokens | Analyses profondes, code avancé |
+| **Mistral Medium** (`mistral-medium-latest`) | Ratio qualité/vitesse | 128K tokens | Usage quotidien polyvalent |
+| **Codestral** (`codestral-latest`) | Génération de code | 256K tokens | Développement, debugging |
+| **Devstral** (`devstral-*-2507`) | Développement full-stack | 128K tokens | Développement, debugging |
+| **Pixtral** (`pixtral-*-latest`) | Vision par ordinateur | 128K tokens | Analyse d'images, OCR |
+| **Voxtral** (`voxtral-*-2507`) | Traitement audio | 128K tokens | Transcription, analyse sonore |
+| **Mistral Small** (`mistral-small-latest`) | Rapidité extrême | 128K tokens | Réponses instantanées |
 
 ### 📈 Évolutivité
 - **Upgrade seamless** : Passez à un plan payant sans changer de code
 - **Multi-modèles** : Switch instantané entre 20+ modèles selon la tâche
-- **Contexte étendu** : Jusqu'à 375K tokens pour analyser des documents longs
+- **Contexte étendu** : Jusqu'à 256K tokens (Codestral) pour analyser des documents longs
 
 ### 🌍 Écosystème Open
 - **Documentation complète** : [docs.mistral.ai](https://docs.mistral.ai)
@@ -637,7 +641,7 @@ Dans le code, éditez le tableau `MODELS` :
 
 ```javascript
 const MODELS = [
-  { id:"mistral-large-2512", name:"🔥 Mistral Omega", badge:"🔥 Puissant", ... },
+  { id:"mistral-large-latest", name:"🔥 Mistral Large", badge:"🔥 Puissant", ... },
   // Ajoutez/supprimez/modifiez des modèles
 ];
 ```

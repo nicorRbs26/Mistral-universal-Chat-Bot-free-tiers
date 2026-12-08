@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>VOANH AI — Votre Intelligence Artificielle Personnelle</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════════════════════════════════
@@ -1522,6 +1523,42 @@ body::before {
   .message.user { background: #e8f4ff !important; }
 }
 
+
+/* MARKDOWN RENDERING */
+.md-code {
+  background: var(--deep);
+  border: var(--hud-border);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-code);
+  line-height: 1.5;
+}
+.md-code code { background: none; padding: 0; }
+.message-content code {
+  background: var(--cyan-dim);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-code);
+}
+.md-list { margin: 6px 0 6px 18px; }
+.md-list li { margin: 2px 0; }
+.message-content h3, .message-content h4, .message-content h5 {
+  font-family: var(--font-display);
+  color: var(--text-bright);
+  margin: 10px 0 4px;
+  letter-spacing: 1px;
+}
+.message-content h3 { font-size: 15px; }
+.message-content h4 { font-size: 14px; }
+.message-content h5 { font-size: 13px; }
+.message-content a { color: var(--cyan); text-decoration: underline; }
+.md-spacer { height: 6px; }
 </style>
 </head>
 <body>
@@ -1696,8 +1733,8 @@ body::before {
       </ol>
 
       <div class="success-block">
-        <strong>🔒 Persistance garantie 365 jours</strong><br>
-        Votre clé API est stockée dans un cookie sécurisé <strong>ET</strong> dans le stockage local de votre navigateur. Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.mistral.ai</code>.
+        <strong>🔒 Persistance locale</strong><br>
+        Votre clé API est stockée uniquement dans le stockage local de votre navigateur (aucun cookie). Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.mistral.ai</code>.
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--text-dim);text-align:center">
@@ -2091,26 +2128,21 @@ body::before {
 // CONFIG
 // ════════════════════════════════════════
 const MODELS = [
-  { id:"mistral-large-2512",          name:"🔥 Mistral Omega — Le Plus Puissant",  badge:"🔥 Puissant",  desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-medium-2508",         name:"⚡ Mistral Zenith — Meilleur Ratio",   badge:"⚡ Rapide",    desc:"Meilleur rapport qualité/vitesse pour usage quotidien",       tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"codestral-2508",              name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",      desc:"Expert génération et optimisation de code, tous langages",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-2512",               name:"💻 DevMind Ultra — Dev Full-Stack",    badge:"💻 Dev",       desc:"Développement full-stack, architecture, debugging avancé",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-medium-2507",        name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",       desc:"Équilibre parfait pour le développement quotidien",           tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"devstral-small-2507",         name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",    desc:"Rapide et léger pour tâches dev simples",                     tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-8b-2512",           name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",    desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-3b-2512",           name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",     desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-14b-2512",          name:"🔥 MiniTitan 14B — Haute Performance", badge:"🔥 Puissant",  desc:"Performance dense, efficacité maximale, meilleur 14B",        tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"magistral-medium-2509",       name:"🔥 MagiCore — Raisonnement",          badge:"🔥 Raisonnement", desc:"Puissance maîtrisée pour raisonnement et analyse",          tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"magistral-small-2509",        name:"⚡ MagiSwift — Raisonnement Rapide",  badge:"⚡ Rapid-Reason", desc:"Raisonnement rapide et précis, contexte 1B",               tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"mistral-medium-2505",         name:"🔥 Mistral Equinox — Contexte Long",  badge:"🔥 Long ctx",  desc:"Contexte 375k tokens, analyses de longs documents",           tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"mistral-small-2506",          name:"⚡ Mistral Flash — Instantané",       badge:"⚡ Flash",     desc:"Réponses instantanées, faible latence, très économique",       tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-small-2603",          name:"⚡ Mistral Nova — Contexte Long",     badge:"⚡ Long ctx",  desc:"Contexte très large 375k, analyse de longues conversations",  tokens:375000, ctx:"-",    temp:1.44 },
-  { id:"labs-mistral-small-creative", name:"✨ CreatiFlow — Créatif",             badge:"✨ Créatif",   desc:"Explosion créative pour brainstorming et idées innovantes",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"open-mistral-nemo",           name:"⚡ Nemo OpenCore — Open Source",      badge:"⚡ Open",      desc:"Polyvalent, open-source, fiable et gratuit",                  tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"pixtral-12b-2409",            name:"👁 Pixtral Vision — Analyse Images",  badge:"👁 Vision",    desc:"Analyse visuelle multimodale, comprend images et texte",       tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"pixtral-large-2411",          name:"👁 Pixtral OmniSight — Vision Pro",   badge:"👁 Vision Pro", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"voxtral-mini-2507",           name:"🎵 Voxtral Echo — Audio Léger",       badge:"🎵 Audio",     desc:"Traitement audio, transcription légère et précise",            tokens:50000,  ctx:"4M",   temp:0.42, audio:true },
-  { id:"voxtral-small-2507",          name:"🎵 Voxtral Sonic — Audio Rapide",     badge:"🎵 Audio",     desc:"Audio rapide, transcription intelligente multi-langues",       tokens:50000,  ctx:"4M",   temp:0.42, audio:true }
+  { id:"mistral-large-latest",   name:"🔥 Mistral Large — Le Plus Puissant",  badge:"🔥 Puissant",   desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"mistral-medium-latest",  name:"⚡ Mistral Medium — Meilleur Ratio",   badge:"⚡ Rapide",     desc:"Meilleur rapport qualité/vitesse pour usage quotidien",      tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"codestral-latest",       name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",       desc:"Expert génération et optimisation de code, tous langages",   tokens:262144, ctx:"256K", temp:0.48 },
+  { id:"devstral-medium-2507",   name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",        desc:"Équilibre parfait pour le développement quotidien",          tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"devstral-small-2507",    name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",     desc:"Rapide et léger pour tâches dev simples",                    tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-8b-2410",      name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",     desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-3b-2410",      name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",      desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",  tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"magistral-medium-latest",name:"🔥 MagiCore — Raisonnement",           badge:"🔥 Raisonnement", desc:"Puissance maîtrisée pour raisonnement et analyse",         tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"magistral-small-latest", name:"⚡ MagiSwift — Raisonnement Rapide",   badge:"⚡ Rapid-Reason", desc:"Raisonnement rapide et précis, contexte compact",          tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"mistral-small-latest",   name:"⚡ Mistral Flash — Instantané",        badge:"⚡ Flash",      desc:"Réponses instantanées, faible latence, très économique",     tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"open-mistral-nemo",      name:"⚡ Nemo OpenCore — Open Source",       badge:"⚡ Open",       desc:"Polyvalent, open-source, fiable et gratuit",                 tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"pixtral-12b-2409",       name:"👁 Pixtral Vision — Analyse Images",   badge:"👁 Vision",     desc:"Analyse visuelle multimodale, comprend images et texte",     tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"pixtral-large-latest",   name:"👁 Pixtral OmniSight — Vision Pro",    badge:"👁 Vision Pro", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"voxtral-mini-2507",      name:"🎵 Voxtral Echo — Audio Léger",        badge:"🎵 Audio",      desc:"Traitement audio, transcription légère et précise",          tokens:131072, ctx:"128K", temp:0.42, audio:true },
+  { id:"voxtral-small-2507",     name:"🎵 Voxtral Sonic — Audio Rapide",      badge:"🎵 Audio",      desc:"Audio rapide, transcription intelligente multi-langues",     tokens:131072, ctx:"128K", temp:0.42, audio:true }
 ];
 
 const DB_NAME = "VOANH_AI_DB";
@@ -2121,7 +2153,7 @@ let state = {
   chatId: null,
   messages: [],
   agent: null,
-  model: "codestral-2508",
+  model: "codestral-latest",
   globalMemories: [],
   aiConfig: null, // {name, goal} from wizard
   attachedFile: null  // {type, data, name, mimeType}
@@ -2134,6 +2166,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const uuid = () => crypto.randomUUID();
 const now = () => Date.now();
+const safeId = id => String(id || '').replace(/[^A-Za-z0-9_-]/g, '');
 
 const escapeHtml = t => (t||'')
   .replace(/&/g,"&amp;")
@@ -2150,26 +2183,16 @@ const toast = (msg, type = "info") => {
   setTimeout(() => t.remove(), 3800);
 };
 
-// Stockage persistant API key : cookie 365j + localStorage fallback
-const setCookie = (n, v, d = 365) => {
-  try {
-    const e = new Date(); e.setDate(e.getDate() + d);
-    document.cookie = `${n}=${encodeURIComponent(v)};expires=${e.toUTCString()};path=/;SameSite=Strict`;
-  } catch(err) {}
-  try { localStorage.setItem('voanh_' + n, v); } catch(err) {}
+// Stockage de la clé API : localStorage uniquement (pas de cookie — réduit la surface d'exfiltration)
+const persistApiKey = v => {
+  try { localStorage.setItem('voanh_mistral_api_key', v); } catch(err) {}
 };
-const getCookie = n => {
-  // Priorité : cookie, puis localStorage
-  try {
-    const m = document.cookie.match('(^|;)\\s*' + n + '\\s*=\\s*([^;]+)');
-    if (m) return decodeURIComponent(m.pop());
-  } catch(err) {}
-  try { const v = localStorage.getItem('voanh_' + n); if (v) return v; } catch(err) {}
-  return null;
+const readApiKey = () => {
+  try { return localStorage.getItem('voanh_mistral_api_key'); } catch(err) { return null; }
 };
-const deleteCookie = n => {
-  try { document.cookie = `${n}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict`; } catch(err) {}
-  try { localStorage.removeItem('voanh_' + n); } catch(err) {}
+const clearApiKey = () => {
+  try { localStorage.removeItem('voanh_mistral_api_key'); } catch(err) {}
+  try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
 };
 
 const isValidApiKey = k => {
@@ -2250,11 +2273,24 @@ const memory = {
     toast("Mémoire globale effacée", "success");
   },
   getRelevant: (query, limit = 5) => {
-    if (!state.globalMemories?.length) return [];
-    const q = query.toLowerCase();
+    if (!state.globalMemories?.length || !query) return [];
+    const q = String(query).toLowerCase();
+    const words = q.split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3);
+    if (!words.length) return [];
     return state.globalMemories
-      .map(m => ({ ...m, score:(m.content.toLowerCase().includes(q)?2:0) + ((m.tags||[]).some(t=>q.includes(t.toLowerCase()))?1:0) + (m.importance||1) }))
-      .filter(m => m.score > 0)
+      .map(m => {
+        const content = (m.content||'').toLowerCase();
+        const tags = (m.tags||[]).map(t => String(t).toLowerCase());
+        const base = m.importance || 1;
+        let score = base;
+        if (q && content.includes(q)) score += 2;
+        words.forEach(w => {
+          if (content.includes(w)) score += 1;
+          if (tags.some(t => t === w || t.includes(w) || w.includes(t))) score += 1;
+        });
+        return { ...m, score };
+      })
+      .filter(m => m.score > (m.importance || 1))
       .sort((a,b) => b.score - a.score)
       .slice(0, limit)
       .map(m => `[MEM:${(m.tags||[]).join(',')}] ${m.content}`);
@@ -2270,7 +2306,7 @@ function renderMemoryList() {
   list.innerHTML = state.globalMemories.slice(-12).reverse().map(m => `
     <div class="memory-item">
       <div class="content">${escapeHtml(m.content)}</div>
-      <div class="actions"><button onclick="memoryDelete('${m.id}')">✕</button></div>
+      <div class="actions"><button onclick="memoryDelete('${safeId(m.id)}')">✕</button></div>
     </div>
   `).join('');
 }
@@ -2300,6 +2336,95 @@ window.saveToMemory = async ts => {
 };
 
 // ════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// MARKDOWN (échappement HTML d'abord, puis formatage — pas d'injection)
+// ═══════════════════════════════════════════════════════════════
+const escapeHtmlRaw = t => String(t || '')
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
+function renderMarkdown(text) {
+  const lines = String(text || '').split('\n');
+  let html = '';
+  let inCode = false, codeBuf = [], inList = false;
+  const inline = s => escapeHtmlRaw(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const flushList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  for (const raw of lines) {
+    const fence = raw.match(/^\s*```(.*)$/);
+    if (fence) {
+      if (inCode) {
+        html += `<pre class="md-code"><code>${escapeHtmlRaw(codeBuf.join('\n'))}</code></pre>`;
+        codeBuf = []; inCode = false;
+      } else {
+        flushList();
+        inCode = true;
+      }
+      continue;
+    }
+    if (inCode) { codeBuf.push(raw); continue; }
+    const h = raw.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      flushList();
+      const lvl = h[1].length + 2;
+      html += `<h${lvl}>${inline(h[2])}</h${lvl}>`;
+      continue;
+    }
+    const li = raw.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    if (li) {
+      if (!inList) { html += '<ul class="md-list">'; inList = true; }
+      html += `<li>${inline(li[1])}</li>`;
+      continue;
+    }
+    flushList();
+    if (!raw.trim()) { html += '<div class="md-spacer"></div>'; continue; }
+    html += `<div>${inline(raw)}</div>`;
+  }
+  if (inCode) html += `<pre class="md-code"><code>${escapeHtmlRaw(codeBuf.join('\n'))}</code></pre>`;
+  flushList();
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// APPEL API MUTUALISÉ — retry exponentiel sur 429 / 5xx / réseau
+// ═══════════════════════════════════════════════════════════════
+async function mistralRequest(payload, { retries = 2 } = {}) {
+  let lastErrMsg = "Erreur réseau";
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${state.apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) return res;
+      const errText = await res.text();
+      let errMsg = errText.slice(0, 300);
+      try { const j = JSON.parse(errText); errMsg = j.message || j.error?.message || errMsg; } catch(e) {}
+      if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+        lastErrMsg = errMsg;
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        continue;
+      }
+      throw new Error(errMsg);
+    } catch(e) {
+      const retryable = e instanceof TypeError;
+      if (retryable && attempt < retries) {
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw new Error(lastErrMsg);
+}
+
 // CHAT RENDERING
 // ════════════════════════════════════════
 function renderMessages() {
@@ -2331,7 +2456,7 @@ function renderMessages() {
     div.innerHTML = `
       <div class="msg-label">${label}</div>
       ${imgHtml}${audioHtml}
-      <div class="message-content" id="mc-${msgId}">${escapeHtml(m.content || '')}</div>
+      <div class="message-content" id="mc-${msgId}">${m.role === 'user' ? escapeHtml(m.content || '') : renderMarkdown(m.content)}</div>
       <div class="msg-meta">
         <span>${new Date(m.ts).toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>
         ${memTags}
@@ -2379,7 +2504,8 @@ function buildSystemPrompt() {
   }
   const memPrio = state.agent?.memPrio || 3;
   const memLimit = Math.min(memPrio * 2, 8);
-  const rel = memory.getRelevant("context", memLimit);
+  const lastUserMsg = (state.messages||[]).filter(m => m.role === 'user').pop();
+  const rel = memory.getRelevant(lastUserMsg ? (lastUserMsg.content||'').slice(0, 500) : "", memLimit);
   if (rel.length) prompt += `\n\n[MÉMOIRE GLOBALE ACTIVE]\n${rel.join('\n')}`;
   prompt += "\n\nRéponds dans la langue de l'utilisateur. Sois précis, structuré et professionnel.";
   return prompt;
@@ -2427,7 +2553,7 @@ async function renderArchives() {
       const isFav = c.fav ? true : false;
       const msgCount = (c.messages||[]).filter(m=>m.role!=='system').length;
       const date = c.updated ? new Date(c.updated).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
-      return `<div class="archive-item${isActive?' active-chat':''}" onclick="loadArchiveChat('${c.id}')">
+      return `<div class="archive-item${isActive?' active-chat':''}" onclick="loadArchiveChat('${safeId(c.id)}')">
         <span class="archive-item-icon">${isFav?'★':'◈'}</span>
         <div class="archive-item-content">
           <div class="archive-item-title">${escapeHtml(c.title||'Sans titre')}</div>
@@ -2436,8 +2562,8 @@ async function renderArchives() {
             <span>${date}</span>
           </div>
         </div>
-        <button class="archive-fav-btn${isFav?' fav':''}" onclick="event.stopPropagation();toggleFav('${c.id}')" title="${isFav?'Retirer favoris':'Ajouter favoris'}">${isFav?'★':'☆'}</button>
-        <button class="archive-item-del" onclick="event.stopPropagation();deleteArchiveChat('${c.id}')" title="Supprimer">✕</button>
+        <button class="archive-fav-btn${isFav?' fav':''}" onclick="event.stopPropagation();toggleFav('${safeId(c.id)}')" title="${isFav?'Retirer favoris':'Ajouter favoris'}">${isFav?'★':'☆'}</button>
+        <button class="archive-item-del" onclick="event.stopPropagation();deleteArchiveChat('${safeId(c.id)}')" title="Supprimer">✕</button>
       </div>`;
     }).join('');
   } catch(e) { list.innerHTML = '<div class="archive-empty">Erreur de chargement</div>'; }
@@ -2536,6 +2662,7 @@ async function _sendMessageOriginal() {
   await saveChat();
 
   const relevantMems = memory.getRelevant(txt, 4);
+  let assistantMsg = null;
 
   try {
     const contextMessages = [
@@ -2548,46 +2675,63 @@ async function _sendMessageOriginal() {
         content:`[Contexte depuis la mémoire globale]\n${relevantMems.join('\n')}\n\nContinuez la conversation :`
       });
     }
-    // Use agent's preferred model if set
     const activeModelId = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
     const model = MODELS.find(m => m.id === activeModelId) || MODELS[0];
-    if (state.agent?.modelPref && state.agent.modelPref !== '') {
-      // temp switch model for this request
-    }
-    // Update context meter
     updateContextMeter();
     const agentTemp = state.agent?.temperature !== undefined ? state.agent.temperature : model.temp;
     const agentMaxTok = state.agent?.maxTokens || 4096;
-    const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${state.apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: activeModelId || state.model,
-        messages: contextMessages,
-        temperature: agentTemp,
-        max_tokens: agentMaxTok,
-        top_p: 0.95
-      })
+
+    const res = await mistralRequest({
+      model: activeModelId || state.model,
+      messages: contextMessages,
+      temperature: agentTemp,
+      max_tokens: agentMaxTok,
+      top_p: 0.95,
+      stream: true
     });
 
-    if (!res.ok) {
-      const err = await res.text();
-      let errMsg = err.slice(0, 300);
-      try { const j = JSON.parse(err); errMsg = j.message || j.error?.message || errMsg; } catch(e) {}
-      throw new Error(errMsg);
-    }
-
-    const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || "Aucune réponse";
     hideTyping();
-    state.messages.push({ role:"assistant", content:reply, ts:now(), memoryUsed:relevantMems.length ? relevantMems : undefined });
+    assistantMsg = { role:"assistant", content:"", ts:now(), memoryUsed:relevantMems.length ? relevantMems : undefined };
+    state.messages.push(assistantMsg);
     renderMessages();
+    const contentEl = document.getElementById('mc-' + assistantMsg.ts);
+    const chatEl = $("#chat-container");
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream:true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t.startsWith("data:")) continue;
+        const dataStr = t.slice(5).trim();
+        if (dataStr === "[DONE]") continue;
+        try {
+          const j = JSON.parse(dataStr);
+          const delta = j.choices?.[0]?.delta?.content || "";
+          if (delta) {
+            assistantMsg.content += delta;
+            if (contentEl) {
+              contentEl.innerHTML = renderMarkdown(assistantMsg.content);
+              chatEl.scrollTop = chatEl.scrollHeight;
+            }
+          }
+        } catch(err) {}
+      }
+    }
+    if (!assistantMsg.content) assistantMsg.content = "Aucune réponse";
     await saveChat();
+    renderMessages();
   } catch (e) {
     hideTyping();
+    if (assistantMsg && !assistantMsg.content) {
+      state.messages = state.messages.filter(m => m !== assistantMsg);
+    }
     toast(`Erreur API : ${e.message}`, "error");
     state.messages.push({ role:"assistant", content:`⚠ Requête échouée : ${e.message}`, ts:now() });
     renderMessages();
@@ -2620,16 +2764,16 @@ async function loadAgents() {
       list.innerHTML = `
         <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px">AGENTS EXISTANTS (${agents.length})</div>
         ${agents.map(a => `
-          <div class="agent-preview" onclick="activateAgent('${a.id}')">
+          <div class="agent-preview" onclick="activateAgent('${safeId(a.id)}')">
             <div style="flex:1;min-width:0">
               <div class="agent-preview-name">◈ ${escapeHtml(a.name)}</div>
               <div class="agent-preview-desc">${escapeHtml((a.desc||'').slice(0,80))}${(a.desc||'').length>80?'…':''}</div>
             </div>
             <div class="agent-card-actions">
-              <button class="agent-action-btn" onclick="event.stopPropagation();openEditAgent('${a.id}')" title="Modifier">✎</button>
-              <button class="agent-action-btn" onclick="event.stopPropagation();duplicateAgentById('${a.id}')" title="Dupliquer">⎘</button>
-              <button class="agent-action-btn" onclick="event.stopPropagation();exportAgent('${a.id}')" title="Exporter">⬇</button>
-              <button class="agent-action-btn danger" onclick="event.stopPropagation();deleteAgent('${a.id}')" title="Supprimer">✕</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();openEditAgent('${safeId(a.id)}')" title="Modifier">✎</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();duplicateAgentById('${safeId(a.id)}')" title="Dupliquer">⎘</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();exportAgent('${safeId(a.id)}')" title="Exporter">⬇</button>
+              <button class="agent-action-btn danger" onclick="event.stopPropagation();deleteAgent('${safeId(a.id)}')" title="Supprimer">✕</button>
             </div>
           </div>
         `).join('')}
@@ -2709,13 +2853,13 @@ async function importData(file) {
     const data = payload.data || payload;
     let count = 0;
     if (data.chats?.length) {
-      for (const c of data.chats) { await db.put('chats', c); count++; }
+      for (const c of data.chats) { c.id = uuid(); await db.put('chats', c); count++; }
     }
     if (data.agents?.length) {
-      for (const a of data.agents) { await db.put('agents', a); count++; }
+      for (const a of data.agents) { a.id = uuid(); await db.put('agents', a); count++; }
     }
     if (data.global_memory?.length) {
-      for (const m of data.global_memory) { await db.put('global_memory', m); count++; }
+      for (const m of data.global_memory) { m.id = uuid(); await db.put('global_memory', m); count++; }
     }
     await memory.getAll();
     await loadAgents();
@@ -2859,12 +3003,7 @@ async function sendMessage() {
     try {
       const agentTemp = state.agent?.temperature ?? model.temp;
       const agentMaxTok = state.agent?.maxTokens || 4096;
-      const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-        method: "POST",
-        headers: { "Authorization": `Bearer ${state.apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok })
-      });
-      if (!res.ok) throw new Error(await res.text());
+      const res = await mistralRequest({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok });
       const data = await res.json();
       const reply = data.choices?.[0]?.message?.content || "Aucune réponse";
       hideTyping();
@@ -2889,12 +3028,7 @@ async function sendMessage() {
     return;
   }
 
-  // Normal text message - use original logic but with agent temperature
-  const _model = MODELS.find(m => m.id === state.model) || MODELS[0];
-  const origTemp = _model.temp;
-  if (state.agent?.temperature !== undefined) _model.temp = state.agent.temperature;
   await _sendMessageOriginal();
-  _model.temp = origTemp;
 }
 
 // ════════════════════════════════════════
@@ -2987,7 +3121,7 @@ async function checkFirstRun() {
       updateBrandName();
       return false;
     }
-    const key = getCookie("mistral_api_key");
+    const key = readApiKey();
     if (!key) {
       showWizard();
       return true;
@@ -3051,7 +3185,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans texte avant ou apr�
     method: "POST",
     headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "mistral-large-2512",
+      model: "mistral-large-latest",
       messages: [{ role: "user", content: prompt }],
       temperature: 0.8,
       max_tokens: 8000
@@ -3072,7 +3206,7 @@ function initWizardEvents() {
   document.getElementById('wizard-step1-next').onclick = () => {
     const key = document.getElementById('wizard-api-key').value.trim();
     if (!isValidApiKey(key)) { toast("Clé invalide — min. 20 caractères", "error"); return; }
-    setCookie("mistral_api_key", key);
+    persistApiKey(key);
     state.apiKey = key;
     document.getElementById('api-status').innerHTML = '<span class="status-dot"></span>ONLINE';
     document.getElementById('api-status').className = "status-pill active";
@@ -3332,10 +3466,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     else modelSel.value = state.model;
   } catch(e) {}
 
-  // API Key
-  const cookieKey = getCookie("mistral_api_key");
-  if (cookieKey && isValidApiKey(cookieKey)) {
-    state.apiKey = cookieKey;
+  // API Key (localStorage uniquement ; purge tout cookie hérité)
+  try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
+  const storedKey = readApiKey();
+  if (storedKey && isValidApiKey(storedKey)) {
+    state.apiKey = storedKey;
     $("#api-status").innerHTML = '<span class="status-dot"></span>ONLINE';
     $("#api-status").className = "status-pill active";
     $("#open-api-modal").textContent = "⬡ CLÉ API";
@@ -3518,13 +3653,13 @@ function bindEvents() {
       toast("Clé invalide — min. 20 caractères alphanumériques", "error");
       return;
     }
-    setCookie("mistral_api_key", k);
+    persistApiKey(k);
     state.apiKey = k;
     $("#api-status").innerHTML = '<span class="status-dot"></span>ONLINE';
     $("#api-status").className = "status-pill active";
     if ($("#api-status-mob")) { $("#api-status-mob").innerHTML = '<span class="status-dot"></span>ONLINE'; $("#api-status-mob").className = "status-pill active"; }
     closeApiModal();
-    toast("Clé API activée — persistante 365 jours !", "success");
+    toast("Clé API activée — persistante localement !", "success");
     // If no AI config, show wizard step 2
     if (!state.aiConfig) setTimeout(() => showWizard(2), 500);
   };
@@ -3532,7 +3667,7 @@ function bindEvents() {
   if ($("#delete-api-key")) {
     $("#delete-api-key").onclick = () => {
       if (!confirm("Supprimer votre clé API sauvegardée ?")) return;
-      deleteCookie("mistral_api_key");
+      clearApiKey("mistral_api_key");
       state.apiKey = null;
       $("#api-key-input").value = "";
       $("#api-status").innerHTML = '<span class="status-dot"></span>OFFLINE';
