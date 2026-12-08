@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai https://api.groq.com https://openrouter.ai https://api.cerebras.ai; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>VOANH AI — Votre Intelligence Artificielle Personnelle</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1691,7 +1691,7 @@ body::before {
     <div class="corner-deco corner-bl"></div>
     <div class="corner-deco corner-br"></div>
     <div class="modal-header">
-      <div class="modal-title">⬡ ACTIVATION API MISTRAL</div>
+      <div class="modal-title">⬡ ACTIVATION API — MISTRAL & IA OPEN SOURCE</div>
       <button class="modal-close" id="close-api-modal">✕</button>
     </div>
     <div class="modal-body">
@@ -1709,7 +1709,47 @@ body::before {
       </div>
 
       <!-- SÉPARATEUR -->
-      <div class="section-title">GUIDE D'ACTIVATION — ACCÈS GRATUIT</div>
+      <div class="section-title">MODÈLES OPEN SOURCE — TIERS GRATUITS</div>
+
+      <div class="info-block" style="margin-bottom:14px">
+        <strong>✦ IA open source gratuite en 1 clic</strong><br>
+        Les modèles <em>open-weights</em> (Llama, DeepSeek, GPT-OSS, Gemma…) ci-dessous passent par des fournisseurs à <strong>tier gratuit</strong> avec une API compatible OpenAI. Sélectionnez-les dans le menu de modèles après avoir collé la clé correspondante. Clé optionnelle : la clé Mistral seule suffit pour tous les modèles Mistral.
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+        <div style="display:flex;gap:8px">
+          <input type="password" class="field-input" id="groq-key-input" placeholder="gsk_…" style="flex:1">
+          <button class="btn-ghost" id="save-groq-key" style="flex-shrink:0">💾</button>
+          <button class="btn-ghost danger" id="delete-groq-key" style="flex-shrink:0">🗑</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+        <div style="display:flex;gap:8px">
+          <input type="password" class="field-input" id="openrouter-key-input" placeholder="sk-or-v1-…" style="flex:1">
+          <button class="btn-ghost" id="save-openrouter-key" style="flex-shrink:0">💾</button>
+          <button class="btn-ghost danger" id="delete-openrouter-key" style="flex-shrink:0">🗑</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" style="color:var(--cyan);font-size:10px">→ obtenir gratuitement</a></label>
+        <div style="display:flex;gap:8px">
+          <input type="password" class="field-input" id="cerebras-key-input" placeholder="csk-…" style="flex:1">
+          <button class="btn-ghost" id="save-cerebras-key" style="flex-shrink:0">💾</button>
+          <button class="btn-ghost danger" id="delete-cerebras-key" style="flex-shrink:0">🗑</button>
+        </div>
+      </div>
+
+      <div class="success-block" style="margin-bottom:16px">
+        <strong>🔒 Persistance locale</strong><br>
+        Toutes les clés (Mistral, Groq, OpenRouter, Cerebras) sont stockées uniquement dans le stockage local de votre navigateur (aucun cookie) et ne sont envoyées qu'au fournisseur correspondant.
+      </div>
+
+      <!-- SÉPARATEUR -->
+      <div class="section-title">GUIDE D'ACTIVATION MISTRAL — ACCÈS GRATUIT</div>
 
       <!-- INFO TUTORIEL -->
       <div class="info-block" style="margin-top:12px">
@@ -1733,8 +1773,8 @@ body::before {
       </ol>
 
       <div class="success-block">
-        <strong>🔒 Persistance locale</strong><br>
-        Votre clé API est stockée uniquement dans le stockage local de votre navigateur (aucun cookie). Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.mistral.ai</code>.
+        <strong>ℹ️ Quotas Free Tier Mistral</strong><br>
+        Le Free Tier Mistral donne accès aux modèles sans carte bancaire. Consultez <code>console.mistral.ai</code> → Dashboard pour suivre vos quotas en temps réel.
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--text-dim);text-align:center">
@@ -2128,25 +2168,45 @@ body::before {
 // CONFIG
 // ════════════════════════════════════════
 const MODELS = [
-  { id:"mistral-large-latest",   name:"🔥 Mistral Large — Le Plus Puissant",  badge:"🔥 Puissant",   desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"mistral-medium-latest",  name:"⚡ Mistral Medium — Meilleur Ratio",   badge:"⚡ Rapide",     desc:"Meilleur rapport qualité/vitesse pour usage quotidien",      tokens:131072, ctx:"128K", temp:0.48 },
-  { id:"codestral-latest",       name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",       desc:"Expert génération et optimisation de code, tous langages",   tokens:262144, ctx:"256K", temp:0.48 },
-  { id:"devstral-medium-2507",   name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",        desc:"Équilibre parfait pour le développement quotidien",          tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"devstral-small-2507",    name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",     desc:"Rapide et léger pour tâches dev simples",                    tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"ministral-8b-2410",      name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",     desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"ministral-3b-2410",      name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",      desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",  tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"magistral-medium-latest",name:"🔥 MagiCore — Raisonnement",           badge:"🔥 Raisonnement", desc:"Puissance maîtrisée pour raisonnement et analyse",         tokens:40960,  ctx:"40K",  temp:0.48 },
-  { id:"magistral-small-latest", name:"⚡ MagiSwift — Raisonnement Rapide",   badge:"⚡ Rapid-Reason", desc:"Raisonnement rapide et précis, contexte compact",          tokens:40960,  ctx:"40K",  temp:0.48 },
-  { id:"mistral-small-latest",   name:"⚡ Mistral Flash — Instantané",        badge:"⚡ Flash",      desc:"Réponses instantanées, faible latence, très économique",     tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"open-mistral-nemo",      name:"⚡ Nemo OpenCore — Open Source",       badge:"⚡ Open",       desc:"Polyvalent, open-source, fiable et gratuit",                 tokens:131072, ctx:"128K", temp:0.42 },
-  { id:"pixtral-12b-2409",       name:"👁 Pixtral Vision — Analyse Images",   badge:"👁 Vision",     desc:"Analyse visuelle multimodale, comprend images et texte",     tokens:131072, ctx:"128K", temp:0.42, vision:true },
-  { id:"pixtral-large-latest",   name:"👁 Pixtral OmniSight — Vision Pro",    badge:"👁 Vision Pro", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:131072, ctx:"128K", temp:0.42, vision:true },
-  { id:"voxtral-mini-2507",      name:"🎵 Voxtral Echo — Audio Léger",        badge:"🎵 Audio",      desc:"Traitement audio, transcription légère et précise",          tokens:131072, ctx:"128K", temp:0.42, audio:true },
-  { id:"voxtral-small-2507",     name:"🎵 Voxtral Sonic — Audio Rapide",      badge:"🎵 Audio",      desc:"Audio rapide, transcription intelligente multi-langues",     tokens:131072, ctx:"128K", temp:0.42, audio:true }
+  { id:"mistral-large-latest",   name:"🔥 Mistral Large — Le Plus Puissant",  badge:"🔥 Puissant",   provider:"mistral", desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"mistral-medium-latest",  name:"⚡ Mistral Medium — Meilleur Ratio",   badge:"⚡ Rapide",     provider:"mistral", desc:"Meilleur rapport qualité/vitesse pour usage quotidien",      tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"codestral-latest",       name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",       provider:"mistral", desc:"Expert génération et optimisation de code, tous langages",   tokens:262144, ctx:"256K", temp:0.48 },
+  { id:"devstral-medium-2507",   name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",        provider:"mistral", desc:"Équilibre parfait pour le développement quotidien",          tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"devstral-small-2507",    name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",     provider:"mistral", desc:"Rapide et léger pour tâches dev simples",                    tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-8b-2410",      name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",     provider:"mistral", desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-3b-2410",      name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",      provider:"mistral", desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",  tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"magistral-medium-latest",name:"🔥 MagiCore — Raisonnement",           badge:"🔥 Raisonnement", provider:"mistral", desc:"Puissance maîtrisée pour raisonnement et analyse",         tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"magistral-small-latest", name:"⚡ MagiSwift — Raisonnement Rapide",   badge:"⚡ Rapid-Reason", provider:"mistral", desc:"Raisonnement rapide et précis, contexte compact",          tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"mistral-small-latest",   name:"⚡ Mistral Flash — Instantané",        badge:"⚡ Flash",      provider:"mistral", desc:"Réponses instantanées, faible latence, très économique",     tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"open-mistral-nemo",      name:"⚡ Nemo OpenCore — Open Source",       badge:"⚡ Open",       provider:"mistral", desc:"Polyvalent, open-weights, fiable et gratuit",                tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"pixtral-12b-2409",       name:"👁 Pixtral Vision — Analyse Images",   badge:"👁 Vision",     provider:"mistral", desc:"Analyse visuelle multimodale, comprend images et texte",     tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"pixtral-large-latest",   name:"👁 Pixtral OmniSight — Vision Pro",    badge:"👁 Vision Pro", provider:"mistral", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"voxtral-mini-2507",      name:"🎵 Voxtral Echo — Audio Léger",        badge:"🎵 Audio",      provider:"mistral", desc:"Traitement audio, transcription légère et précise",          tokens:131072, ctx:"128K", temp:0.42, audio:true },
+  { id:"voxtral-small-2507",     name:"🎵 Voxtral Sonic — Audio Rapide",      badge:"🎵 Audio",      provider:"mistral", desc:"Audio rapide, transcription intelligente multi-langues",     tokens:131072, ctx:"128K", temp:0.42, audio:true },
+  { id:"llama-3.3-70b-versatile",            name:"🦙 Llama 3.3 70B — Groq (Open Source)",        badge:"🦙 Open", provider:"groq",       desc:"Llama 3.3 70B open-weights, inférence ultra-rapide sur Groq",      tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"llama-3.1-8b-instant",               name:"⚡ Llama 3.1 8B — Groq (Open Source)",         badge:"⚡ Open", provider:"groq",       desc:"Llama 3.1 8B open-weights, réponses quasi instantanées",           tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"openai/gpt-oss-120b",                name:"🧠 GPT-OSS 120B — Groq (Open Source)",         badge:"🧠 Open", provider:"groq",       desc:"GPT-OSS 120B open-weights d'OpenAI, raisonnement avancé",          tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"deepseek-r1-distill-llama-70b",      name:"🧠 DeepSeek R1 Distill 70B — Groq (Open Source)", badge:"🧠 Open", provider:"groq",    desc:"DeepSeek R1 distillé sur Llama 70B, raisonnement open-weights",    tokens:131072, ctx:"128K", temp:0.6 },
+  { id:"llama-3.3-70b",                      name:"🦙 Llama 3.3 70B — Cerebras (Open Source)",    badge:"🦙 Open", provider:"cerebras",   desc:"Llama 3.3 70B open-weights, la latence la plus basse du marché",   tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"llama3.1-8b",                        name:"⚡ Llama 3.1 8B — Cerebras (Open Source)",     badge:"⚡ Open", provider:"cerebras",   desc:"Llama 3.1 8B open-weights, débit extrême sur wafer-scale",         tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"deepseek/deepseek-chat-v3-0324:free",    name:"🐋 DeepSeek V3 — OpenRouter (Open Source)",   badge:"🐋 Open", provider:"openrouter", desc:"DeepSeek V3 open-weights, polyvalent, gratuit via OpenRouter",     tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"deepseek/deepseek-r1:free",              name:"🧠 DeepSeek R1 — OpenRouter (Open Source)",   badge:"🧠 Open", provider:"openrouter", desc:"DeepSeek R1 open-weights, raisonnement chaîne-de-pensée",          tokens:131072, ctx:"128K", temp:0.6 },
+  { id:"meta-llama/llama-3.3-70b-instruct:free", name:"🦙 Llama 3.3 70B — OpenRouter (Open Source)", badge:"🦙 Open", provider:"openrouter", desc:"Llama 3.3 70B open-weights, polyvalent, gratuit via OpenRouter",   tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"google/gemma-3-27b-it:free",             name:"💎 Gemma 3 27B — OpenRouter (Open Source)",   badge:"💎 Open", provider:"openrouter", desc:"Gemma 3 27B open-weights de Google, efficace et multilingue",      tokens:131072, ctx:"128K", temp:0.42 }
 ];
 
 const DB_NAME = "VOANH_AI_DB";
 const DB_VERSION = 3;
+
+// ═══════════════════════════════════════════════════════════════
+// FOURNISSEURS — modèles open source sur tiers gratuits (API compatibles OpenAI)
+// ═══════════════════════════════════════════════════════════════
+const PROVIDERS = {
+  mistral:    { label: "Mistral AI",  endpoint: "https://api.mistral.ai/v1/chat/completions",     docs: "https://console.mistral.ai" },
+  groq:       { label: "Groq",        endpoint: "https://api.groq.com/openai/v1/chat/completions", docs: "https://console.groq.com/keys" },
+  openrouter: { label: "OpenRouter",  endpoint: "https://openrouter.ai/api/v1/chat/completions",   docs: "https://openrouter.ai/settings/keys" },
+  cerebras:   { label: "Cerebras",    endpoint: "https://api.cerebras.ai/v1/chat/completions",     docs: "https://cloud.cerebras.ai" }
+};
 
 let state = {
   apiKey: null,
@@ -2155,6 +2215,7 @@ let state = {
   agent: null,
   model: "codestral-latest",
   globalMemories: [],
+  providerKeys: { groq: null, openrouter: null, cerebras: null },
   aiConfig: null, // {name, goal} from wizard
   attachedFile: null  // {type, data, name, mimeType}
 };
@@ -2194,6 +2255,18 @@ const clearApiKey = () => {
   try { localStorage.removeItem('voanh_mistral_api_key'); } catch(err) {}
   try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
 };
+const getProviderKey = p => {
+  if (p === 'mistral') return state.apiKey;
+  try { return localStorage.getItem('voanh_' + p + '_api_key'); } catch(err) { return null; }
+};
+const setProviderKey = (p, v) => {
+  try { localStorage.setItem('voanh_' + p + '_api_key', v); } catch(err) {}
+};
+const clearProviderKey = p => {
+  try { localStorage.removeItem('voanh_' + p + '_api_key'); } catch(err) {}
+};
+const providerForModel = modelId => (MODELS.find(m => m.id === modelId) || {}).provider || 'mistral';
+const getActiveKey = modelId => getProviderKey(providerForModel(modelId));
 
 const isValidApiKey = k => {
   const c = k.trim();
@@ -2394,13 +2467,23 @@ function renderMarkdown(text) {
 // ═══════════════════════════════════════════════════════════════
 // APPEL API MUTUALISÉ — retry exponentiel sur 429 / 5xx / réseau
 // ═══════════════════════════════════════════════════════════════
-async function mistralRequest(payload, { retries = 2 } = {}) {
+async function chatRequest(payload, { retries = 2 } = {}) {
+  const providerKey = providerForModel(payload.model);
+  const provider = PROVIDERS[providerKey] || PROVIDERS.mistral;
+  const apiKey = getActiveKey(payload.model);
+  if (!apiKey) {
+    throw new Error(`Clé API ${provider.label} manquante — configurez-la gratuitement dans ⬛ CLÉ API (${provider.docs})`);
+  }
   let lastErrMsg = "Erreur réseau";
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      const res = await fetch(provider.endpoint, {
         method: "POST",
-        headers: { "Authorization": `Bearer ${state.apiKey}`, "Content-Type": "application/json" },
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          ...(providerKey === 'openrouter' ? { "HTTP-Referer": location.origin, "X-Title": "VOANH AI" } : {})
+        },
         body: JSON.stringify(payload)
       });
       if (res.ok) return res;
@@ -2646,8 +2729,10 @@ async function loadChat(id) {
 async function _sendMessageOriginal() {
   const txt = $("#user-input").value.trim();
   if (!txt) return;
-  if (!state.apiKey) {
-    toast("Configurez votre clé API d'abord", "error");
+  const activeModelId0 = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
+  if (!getActiveKey(activeModelId0)) {
+    const p = PROVIDERS[providerForModel(activeModelId0)] || PROVIDERS.mistral;
+    toast(`Configurez votre clé API ${p.label} d'abord (gratuit : ${p.docs})`, "error");
     $("#api-modal").classList.add("active");
     return;
   }
@@ -2681,7 +2766,7 @@ async function _sendMessageOriginal() {
     const agentTemp = state.agent?.temperature !== undefined ? state.agent.temperature : model.temp;
     const agentMaxTok = state.agent?.maxTokens || 4096;
 
-    const res = await mistralRequest({
+    const res = await chatRequest({
       model: activeModelId || state.model,
       messages: contextMessages,
       temperature: agentTemp,
@@ -2958,8 +3043,10 @@ window.clearAttachedFile = () => {
 async function sendMessage() {
   const txt = document.getElementById('user-input').value.trim();
   if (!txt && !state.attachedFile) return;
-  if (!state.apiKey) {
-    toast("Configurez votre clé API d'abord", "error");
+  const modelForGuard = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
+  if (!getActiveKey(modelForGuard)) {
+    const p = PROVIDERS[providerForModel(modelForGuard)] || PROVIDERS.mistral;
+    toast(`Configurez votre clé API ${p.label} d'abord (gratuit : ${p.docs})`, "error");
     document.getElementById('api-modal').classList.add("active");
     return;
   }
@@ -3003,7 +3090,7 @@ async function sendMessage() {
     try {
       const agentTemp = state.agent?.temperature ?? model.temp;
       const agentMaxTok = state.agent?.maxTokens || 4096;
-      const res = await mistralRequest({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok });
+      const res = await chatRequest({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok });
       const data = await res.json();
       const reply = data.choices?.[0]?.message?.content || "Aucune réponse";
       hideTyping();
@@ -3468,6 +3555,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // API Key (localStorage uniquement ; purge tout cookie hérité)
   try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
+  ['groq', 'openrouter', 'cerebras'].forEach(p => {
+    try { state.providerKeys[p] = localStorage.getItem('voanh_' + p + '_api_key') || null; } catch(err) {}
+  });
   const storedKey = readApiKey();
   if (storedKey && isValidApiKey(storedKey)) {
     state.apiKey = storedKey;
@@ -3675,6 +3765,32 @@ function bindEvents() {
       toast("Clé API supprimée", "success");
     };
   }
+
+  // Clés fournisseurs open source (Groq, OpenRouter, Cerebras)
+  const initProviderKey = (p, label) => {
+    const input = $(`#${p}-key-input`);
+    if (!input) return;
+    input.value = state.providerKeys[p] || "";
+    const save = $("#save-" + p + "-key");
+    const del = $("#delete-" + p + "-key");
+    if (save) save.onclick = () => {
+      const k = input.value.trim();
+      if (!isValidApiKey(k)) { toast(`${label} : clé invalide (min. 20 caractères)`, "error"); return; }
+      setProviderKey(p, k);
+      state.providerKeys[p] = k;
+      toast(`Clé ${label} activée`, "success");
+    };
+    if (del) del.onclick = () => {
+      if (!confirm(`Supprimer la clé ${label} ?`)) return;
+      clearProviderKey(p);
+      state.providerKeys[p] = null;
+      input.value = "";
+      toast(`Clé ${label} supprimée`, "success");
+    };
+  };
+  initProviderKey('groq', 'Groq');
+  initProviderKey('openrouter', 'OpenRouter');
+  initProviderKey('cerebras', 'Cerebras');
 
   // Agent Modal
   const openAgentModal = async () => {

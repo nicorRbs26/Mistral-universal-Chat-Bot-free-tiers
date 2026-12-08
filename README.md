@@ -18,7 +18,7 @@ Contrairement aux chatbots basiques, VOANH AI intègre des fonctionnalités avan
 
 2. **Intégration Native Mistral AI**
    - Appel direct à l'API `https://api.mistral.ai/v1/chat/completions`
-   - Support de **15+ modèles Mistral** (Large, Medium, Codestral, Devstral, Ministral, Magistral, Pixtral, Voxtral, etc.)
+   - Support de **25+ modèles** : 15 modèles Mistral + **10 modèles IA open source** (Llama 3.3, DeepSeek V3/R1, GPT-OSS 120B, Gemma 3) via Groq, OpenRouter et Cerebras
    - Gestion intelligente des tokens et du contexte (jusqu'à 256K tokens pour Codestral)
    - **Réponses en streaming** (SSE) : le texte s'affiche au fur et à mesure de la génération
    - **Rendu Markdown** des réponses (titres, gras, listes, blocs de code, liens) avec échappement HTML sécurisé
@@ -109,6 +109,27 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
    - Preview des agents générés avant validation
 
 ---
+
+## 🦙 Modèles IA Open Source — Groq, OpenRouter, Cerebras (Tiers Gratuits)
+
+En plus de Mistral, VOANH AI intègre **10 modèles open source (open-weights)** accessibles via trois fournisseurs à **tier gratuit**. Leurs API sont compatibles OpenAI : le streaming, le Markdown et le retry automatique fonctionnent identiquement.
+
+### Fournisseurs & Clés API
+
+| Fournisseur | Modèles Open Source | Clé à obtenir (gratuit) | Endpoint |
+|---|---|---|---|
+| **Groq** | Llama 3.3 70B, Llama 3.1 8B, GPT-OSS 120B, DeepSeek R1 Distill 70B | [console.groq.com/keys](https://console.groq.com/keys) — bouton *Create API Key* | `api.groq.com` |
+| **OpenRouter** | DeepSeek V3 :free, DeepSeek R1 :free, Llama 3.3 70B :free, Gemma 3 27B :free | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) — *Create Key* | `openrouter.ai` |
+| **Cerebras** | Llama 3.3 70B, Llama 3.1 8B (latence minimale) | [cloud.cerebras.ai](https://cloud.cerebras.ai) — *API Keys* | `api.cerebras.ai` |
+
+### Configuration (30 secondes)
+
+1. Ouvrez **⬛ CLÉ API** dans le header
+2. Descendez jusqu'à la section **MODÈLES OPEN SOURCE — TIERS GRATUITS**
+3. Collez la clé du fournisseur souhaité → **💾** (stockée en localStorage, comme la clé Mistral)
+4. Sélectionnez le modèle open source dans le menu de modèles du header
+
+> 💡 La clé Mistral reste la clé principale (wizard + agents auto-générés). Les clés Groq/OpenRouter/Cerebras sont **optionnelles** : chaque modèle n'utilise que la clé de son propre fournisseur, jamais transmise ailleurs.
 
 ## 🏠 Avantages du Local (100% Navigateur)
 
