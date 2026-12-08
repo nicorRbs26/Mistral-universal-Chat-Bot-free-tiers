@@ -18,14 +18,17 @@ Contrairement aux chatbots basiques, VOANH AI intègre des fonctionnalités avan
 
 2. **Intégration Native Mistral AI**
    - Appel direct à l'API `https://api.mistral.ai/v1/chat/completions`
-   - Support de **20+ modèles Mistral** (Omega, Zenith, Codestral, Devstral, Pixtral, Voxtral, etc.)
-   - Gestion intelligente des tokens et du contexte (jusqu'à 375K tokens)
-   - Températures adaptatives par modèle (0.42 à 1.44)
+   - Support de **25+ modèles** : 15 modèles Mistral + **10 modèles IA open source** (Llama 3.3, DeepSeek V3/R1, GPT-OSS 120B, Gemma 3) via Groq, OpenRouter et Cerebras
+   - Gestion intelligente des tokens et du contexte (jusqu'à 256K tokens pour Codestral)
+   - **Réponses en streaming** (SSE) : le texte s'affiche au fur et à mesure de la génération
+   - **Rendu Markdown** des réponses (titres, gras, listes, blocs de code, liens) avec échappement HTML sécurisé
+   - **Retry automatique avec backoff exponentiel** sur les erreurs 429 (quota) et 5xx
+   - Températures adaptatives par modèle (0.42 à 0.48)
 
 3. **Système de Mémoire Globale Persistante**
    - Base de données IndexedDB (`VOANH_AI_DB`) avec 4 stores : `chats`, `agents`, `global_memory`, `settings`
    - La mémoire n'est pas limitée au contexte de conversation : elle persiste entre les sessions
-   - Recherche sémantique simplifiée par mots-clés et tags
+   - Recherche par mots-clés et tags (scoring pondéré par importance)
    - Chaque message peut être sauvegardé manuellement dans la mémoire globale
 
 4. **Génération Automatique d'Agents par IA**
@@ -35,7 +38,7 @@ Contrairement aux chatbots basiques, VOANH AI intègre des fonctionnalités avan
    - Les agents sont stockés localement et peuvent être modifiés, dupliqués, exportés
 
 5. **Sécurité & Confidentialité Totales**
-   - La clé API Mistral est stockée dans un **cookie sécurisé (365 jours)** + localStorage en fallback
+   - La clé API Mistral est stockée dans le **localStorage de votre navigateur uniquement** (aucun cookie, aucune transmission à un tiers)
    - **Aucune donnée ne transite vers des serveurs tiers** — uniquement vers `api.mistral.ai`
    - Toutes les conversations, agents et mémoires restent sur votre navigateur
 
@@ -93,7 +96,7 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
 
 1. **Étape 1** : Saisissez votre clé API Mistral
    - La clé est validée (min. 20 caractères)
-   - Stockée dans un cookie + localStorage
+   - Stockée dans le localStorage du navigateur  (purge automatique de tout cookie hérité d'une version antérieure)
    - Statut "ONLINE" affiché immédiatement
 
 2. **Étape 2** : Personnalisez votre IA
@@ -104,6 +107,90 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
    - Mistral Large analyse votre profil
    - **20 agents spécialisés** sont créés automatiquement
    - Preview des agents générés avant validation
+
+---
+
+## 🦙 Modèles IA Open Source — Groq, OpenRouter, Cerebras (Tiers Gratuits)
+
+En plus de Mistral, VOANH AI intègre **10 modèles open source (open-weights)** accessibles via trois fournisseurs à **tier gratuit**. Leurs API sont compatibles OpenAI : le streaming, le Markdown et le retry automatique fonctionnent identiquement.
+
+### Fournisseurs & Clés API
+
+| Fournisseur | Modèles Open Source | Clé à obtenir (gratuit) | Endpoint |
+|---|---|---|---|
+| **Groq** | Llama 3.3 70B, Llama 3.1 8B, GPT-OSS 120B, DeepSeek R1 Distill 70B | [console.groq.com/keys](https://console.groq.com/keys) — bouton *Create API Key* | `api.groq.com` |
+| **OpenRouter** | DeepSeek V3 :free, DeepSeek R1 :free, Llama 3.3 70B :free, Gemma 3 27B :free | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) — *Create Key* | `openrouter.ai` |
+| **Cerebras** | Llama 3.3 70B, Llama 3.1 8B (latence minimale) | [cloud.cerebras.ai](https://cloud.cerebras.ai) — *API Keys* | `api.cerebras.ai` |
+
+### Configuration (30 secondes)
+
+1. Ouvrez **⬛ CLÉ API** dans le header
+2. Descendez jusqu'à la section **MODÈLES OPEN SOURCE — TIERS GRATUITS**
+3. Collez la clé du fournisseur souhaité → **💾** (stockée en localStorage, comme la clé Mistral)
+4. Sélectionnez le modèle open source dans le menu de modèles du header
+
+> 💡 La clé Mistral reste la clé principale (wizard + agents auto-générés). Les clés Groq/OpenRouter/Cerebras sont **optionnelles** : chaque modèle n'utilise que la clé de son propre fournisseur, jamais transmise ailleurs.
+
+## 🔑 Gestion des Clés API — Centre de Clés Intégré
+
+La modale « ⬛ ACTIVATION API » est un véritable centre de gestion des clés :
+
+### Validation en temps réel du format
+
+Dès la saisie, chaque clé est validée selon le format officiel de son fournisseur :
+
+| Fournisseur | Format attendu | Exemple |
+|---|---|---|
+| Mistral AI | 32 caractères alphanumériques, sans préfixe | `4bC9xW2y…` (32) |
+| Groq | Commence par `gsk_` | `gsk_abc123…` |
+| OpenRouter | Commence par `sk-or-v1-` | `sk-or-v1-0fa7…` |
+| Cerebras | Commence par `csk-` | `csk-9m2x…` |
+
+Messages pédagogiques en direct : préfixe incorrect, clé tronquée, espace accidentel, caractères inhabituels — avec la marche à suivre pour corriger.
+
+### Badges d'état et masquage
+
+- **Badge par fournisseur** : `NON CONFIGURÉE` ou `CONFIGURÉE ····1234` (seuls les 4 derniers caractères sont affichés)
+- **Bouton œil** 👁 : afficher/masquer la clé pendant la saisie (champ `type=password` par défaut)
+- **Suppression** avec confirmation, badge remis à zéro
+
+### Stockage 100% local
+
+Chaque clé est stockée séparément dans le `localStorage` du navigateur (`voanh_mistral_api_key`, `voanh_groq_api_key`, `voanh_openrouter_api_key`, `voanh_cerebras_api_key`), sans cookie, et n'est jamais transmise ailleurs qu'au fournisseur correspondant.
+
+### Guide intégré
+
+La modale contient la procédure d'obtention de chaque clé (30 secondes par fournisseur), les liens directs vers les consoles, et les quotas du free tier Mistral.
+
+### Test de clé en un clic
+
+Chaque carte dispose d'un bouton **🔎 TESTER** qui interroge l'endpoint `/v1/models` du fournisseur avec votre clé et affiche le résultat immédiatement : ✔ clé acceptée (nombre de modèles disponibles), ✖ clé refusée (HTTP 401/403), ⏳ quota atteint (429), ou fournisseur injoignable.
+
+---
+
+## 🛡️ Fiabilité & Partages
+
+### Requêtes robustes
+
+- **Délai d'attente de 60 s** par requête : si un fournisseur ne répond pas, l'attente est interrompue automatiquement avec un message clair (« Délai dépassé — {Fournisseur} ne répond pas ») au lieu de tourner indéfiniment
+- **Retry exponentiel** conservé sur les erreurs 429/5xx et les coupures réseau (1 s → 2 s → 4 s)
+- **Anti-spam d'envoi** : un délai doux de ~1,2 s entre deux envois, avec un message pédagogique — votre saisie est conservée
+
+### File d'attente hors-ligne
+
+Si vous envoyez un message sans connexion, il est mis en file d'attente locale (`voanh_pending_queue`, jusqu'à 20 messages) et envoyé automatiquement au retour du réseau. Un indicateur d'état hors-ligne est affiché en permanence.
+
+### Partage Discord / Slack
+
+Chaque réponse de l'assistant dispose d'un bouton **⤴ PARTAGER** : renseignez une fois l'URL d'un webhook Discord ou Slack dans la modale ⬛ CLÉ API (validée et stockée localement), puis partagez la réponse en un clic (tronquée à 1 900 caractères pour respecter les limites des deux plateformes).
+
+### Accessibilité & performance
+
+- **Focus trap clavier** dans toutes les modales (Tab cyclique, focus restauré à la fermeture)
+- **Contrastes AA** : le vermillon texte passe à 5,36:1 sur papier (token `--cyan-text`)
+- **Performance** : `preconnect` vers les CDN de polices, `content-visibility: auto` sur les messages longs
+
+La checklist complète de pré-lancement (responsive 320→1440 px, Core Web Vitals, WCAG AA, états d'erreur) est documentée dans [docs/QUALITY.md](docs/QUALITY.md).
 
 ---
 
@@ -141,17 +228,18 @@ Au premier lancement, un **wizard en 3 étapes** vous guide :
 ### 🧠 Modèles Haute Performance
 | Modèle | Force Principale | Contexte | Usage Recommandé |
 |--------|------------------|----------|------------------|
-| **Mistral Omega (Large)** | Raisonnement complexe | 4M tokens | Analyses profondes, code avancé |
-| **Mistral Zenith (Medium)** | Ratio qualité/vitesse | 375K tokens | Usage quotidien polyvalent |
-| **Codestral / Devstral** | Génération de code | 4M tokens | Développement, debugging |
-| **Pixtral** | Vision par ordinateur | 4M tokens | Analyse d'images, OCR |
-| **Voxtral** | Traitement audio | 4M tokens | Transcription, analyse sonore |
-| **Mistral Flash (Small)** | Rapidité extrême | 4M tokens | Réponses instantanées |
+| **Mistral Large** (`mistral-large-latest`) | Raisonnement complexe | 128K tokens | Analyses profondes, code avancé |
+| **Mistral Medium** (`mistral-medium-latest`) | Ratio qualité/vitesse | 128K tokens | Usage quotidien polyvalent |
+| **Codestral** (`codestral-latest`) | Génération de code | 256K tokens | Développement, debugging |
+| **Devstral** (`devstral-*-2507`) | Développement full-stack | 128K tokens | Développement, debugging |
+| **Pixtral** (`pixtral-*-latest`) | Vision par ordinateur | 128K tokens | Analyse d'images, OCR |
+| **Voxtral** (`voxtral-*-2507`) | Traitement audio | 128K tokens | Transcription, analyse sonore |
+| **Mistral Small** (`mistral-small-latest`) | Rapidité extrême | 128K tokens | Réponses instantanées |
 
 ### 📈 Évolutivité
 - **Upgrade seamless** : Passez à un plan payant sans changer de code
 - **Multi-modèles** : Switch instantané entre 20+ modèles selon la tâche
-- **Contexte étendu** : Jusqu'à 375K tokens pour analyser des documents longs
+- **Contexte étendu** : Jusqu'à 256K tokens (Codestral) pour analyser des documents longs
 
 ### 🌍 Écosystème Open
 - **Documentation complète** : [docs.mistral.ai](https://docs.mistral.ai)
@@ -608,24 +696,29 @@ inp.onchange = async (e) => {
 
 ## 🎨 Design & Expérience Utilisateur
 
-### Thème Cyberpunk Futuriste
+### Thème « Atelier Éditorial »
 
-- **Palette de couleurs** : Void (#020509), Cyan néon (#00e5ff), Neon vert (#00ff9d), Plasma orange (#ff6b35)
-- **Polices** : Orbitron (titres), Share Tech Mono (code), Exo 2 (texte)
-- **Effets** : Scanlines, glow néon, HUD borders, gradients futuristes
-- **Animations** : Messages qui glissent, typing indicator, pulses, transitions fluides
+- **Palette de couleurs** : Papier chaud (#f3edde), Encre (#1c1811), Vermillon (#d1401f), Bleu Klein (#1f3fae)
+- **Polices** : Fraunces (titres, lettrines), Newsreader (corps de texte), IBM Plex Mono (labels, code)
+- **Effets** : Papier millimétré 28 px, grain SVG (feTurbulence), boutons « tampon d'encre » (ombre dure 3 px), modales à double filet imprimé
+- **Chat manuscrit** : messages utilisateur en note de marge vermillon italique, réponses de l'assistant en corps imprimé avec lettrine Fraunces
+- **Thèmes** : ÉDITION (défaut, papier chaud), NOCTURNE (encre chaude sombre), JOURNAL (papier froid, bleu Klein)
+- **Animations** : apparitions échelonnées (bannière « une », messages), masthead en glissement, respect de `prefers-reduced-motion`
 
 ### Responsive Design
 
-- **Desktop** : Header fixe, chat scrollable, panneaux latéraux (mémoire/archives)
-- **Mobile** : Menus collapsibles, boutons enlargis, layout adapté
-- **Breakpoints** : 768px (tablet), 480px (mobile)
+- **Desktop** : Header fixe, chat scrollable (colonne centrée 880 px), panneaux latéraux (mémoire/archives)
+- **Mobile** : Menus collapsibles, tailles fluides (`clamp()`), zones de sécurité Android (`env(safe-area-inset-*)`), hauteur dynamique (`100dvh`/`svh`)
+- **Zoom pinch réactivé** sur mobile (viewport sans `maximum-scale`, `viewport-fit=cover`)
 
-### Accessibilité
+### Accessibilité (couche avancée intégrée)
 
-- **Contrastes élevés** : Texte clair sur fond sombre
-- **Tailles adaptables** : Polices lisibles, boutons larges
-- **Feedback visuel** : Toasts colorés, status pills animées
+- **ARIA** : zone de chat annoncée (`role="log"`, `aria-live="polite"`), labels sur la saisie et le bouton d'envoi, `enterkeyhint="send"`
+- **Navigation clavier** : anneau `:focus-visible` visible, `Escape` ferme modales et menu mobile, raccourci `Ctrl/Cmd+K` pour focus la saisie
+- **Hors ligne** : bandeau d'information automatique (`role="status"`) en cas de perte de connexion
+- **Liens externes** : `rel="noopener noreferrer"` appliqué par défaut
+- **Mouvement réduit** : `prefers-reduced-motion` respecté (animations désactivées)
+- **Boutons tactiles** : hauteur minimale 42 px, `touch-action: manipulation`
 
 ---
 
@@ -637,7 +730,7 @@ Dans le code, éditez le tableau `MODELS` :
 
 ```javascript
 const MODELS = [
-  { id:"mistral-large-2512", name:"🔥 Mistral Omega", badge:"🔥 Puissant", ... },
+  { id:"mistral-large-latest", name:"🔥 Mistral Large", badge:"🔥 Puissant", ... },
   // Ajoutez/supprimez/modifiez des modèles
 ];
 ```

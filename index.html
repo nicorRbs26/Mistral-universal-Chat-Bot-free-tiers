@@ -2,48 +2,54 @@
 <html lang="fr" data-theme="cyber">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.mistral.ai https://api.groq.com https://openrouter.ai https://api.cerebras.ai https://discord.com https://hooks.slack.com; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>VOANH AI — Votre Intelligence Artificielle Personnelle</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════════════════════════════════
-   VOANH DESIGN SYSTEM — CYBER / 2ADVANCED
+   VOANH DESIGN SYSTEM — ATELIER ÉDITORIAL
    ═══════════════════════════════════════════ */
 :root {
-  --void: #020509;
-  --deep: #050d18;
-  --hull: #091525;
-  --plate: #0d1e33;
-  --grid: #122540;
-  --wire: #1a3455;
-  --cyan: #00e5ff;
-  --cyan-dim: rgba(0, 229, 255, 0.15);
-  --cyan-glow: rgba(0, 229, 255, 0.35);
-  --neon: #00ff9d;
-  --neon-dim: rgba(0, 255, 157, 0.12);
-  --plasma: #ff6b35;
-  --plasma-dim: rgba(255, 107, 53, 0.15);
-  --violet: #7c3aed;
-  --violet-dim: rgba(124, 58, 237, 0.2);
-  --gold: #f59e0b;
-  --text: #b8d4f0;
-  --text-bright: #e8f4ff;
-  --text-dim: #4a6b8a;
-  --text-code: #00e5ff;
-  --danger: #ff3366;
-  --success: #00ff9d;
-  --warning: #f59e0b;
-  --font-display: 'Orbitron', monospace;
-  --font-mono: 'Share Tech Mono', monospace;
-  --font-body: 'Exo 2', sans-serif;
-  --r: 6px;
-  --r-lg: 12px;
+  /* — Atelier Éditorial : papier, encre, vermillon — */
+  --void: #f3edde;
+  --deep: #ece4d0;
+  --hull: #f9f4e8;
+  --plate: #efe7d3;
+  --grid: #ddd2b8;
+  --wire: #c9bb9c;
+  --cyan: #d1401f;
+  --cyan-dim: rgba(209, 64, 31, 0.14);
+  --cyan-glow: rgba(209, 64, 31, 0.28);
+  --neon: #1f3fae;
+  --neon-dim: rgba(31, 63, 174, 0.10);
+  --plasma: #a05f00;
+  --plasma-dim: rgba(160, 95, 0, 0.14);
+  --violet: #6d4d1e;
+  --violet-dim: rgba(109, 77, 30, 0.14);
+  --gold: #a05f00;
+  --ink: #1c1811;
+  --text: #2c2619;
+  --text-bright: #161209;
+  --text-dim: #8d8266;
+  --text-code: #1f3fae;
+  --danger: #b02a17;
+  --success: #256d3d;
+  --warning: #a05f00;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Newsreader', 'Georgia', serif;
+  --r: 2px;
+  --r-lg: 3px;
   --border: 1px solid var(--wire);
-  --border-cyan: 1px solid rgba(0,229,255,0.3);
-  --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.015) 2px, rgba(0,229,255,0.015) 4px);
-  --hud-border: 1px solid rgba(0,229,255,0.2);
+  --border-cyan: 1px solid rgba(209, 64, 31, 0.35);
+  --transition: all 0.18s cubic-bezier(0.3,0,0.2,1);
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(28, 24, 17, 0.008) 3px, rgba(28, 24, 17, 0.008) 4px);
+  --hud-border: 1px solid rgba(28, 24, 17, 0.22);
+  --shadow-print: 0 1px 2px rgba(28, 24, 17, 0.08), 0 6px 24px rgba(28, 24, 17, 0.07);
 }
 
 /* RESET */
@@ -68,21 +74,33 @@ body {
   flex-direction: column;
   background-image:
     var(--scanline),
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,229,255,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 90% 80%, rgba(124,58,237,0.04) 0%, transparent 50%);
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(255, 252, 240, 0.9) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(160, 95, 0, 0.05) 0%, transparent 55%);
 }
 
-/* ═══ GRID BACKGROUND ═══ */
+/* ═══════ PAPIER MILLIMÉTRÉ ═══════ */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(rgba(28, 24, 17, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 24, 17, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
   pointer-events: none;
   z-index: 0;
+}
+
+/* grain papier */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
 }
 
 /* ═══ HEADER ═══ */
@@ -90,16 +108,21 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(5, 13, 24, 0.95);
-  border-bottom: var(--hud-border);
-  backdrop-filter: blur(20px);
-  padding: 0 20px;
-  height: 60px;
+  background: rgba(243, 237, 222, 0.92);
+  border-bottom: 2px solid var(--ink);
+  backdrop-filter: blur(14px);
+  padding: 0 24px;
+  height: 64px;
   display: flex;
   align-items: center;
   gap: 16px;
   flex-shrink: 0;
-  box-shadow: 0 1px 0 rgba(0,229,255,0.1), 0 4px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 0 -2px rgba(28,24,17,0.18), 0 10px 40px rgba(28,24,17,0.10);
+  animation: mastheadIn 0.55s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+@keyframes mastheadIn {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
 }
 
 .brand {
@@ -120,23 +143,25 @@ body::before {
 .brand-logo svg {
   width: 36px;
   height: 36px;
-  filter: drop-shadow(0 0 6px rgba(0,229,255,0.8));
+  filter: none;
 }
 .brand-name {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: 0.5px;
   color: var(--text-bright);
-  text-shadow: 0 0 20px rgba(0,229,255,0.5);
+  text-shadow: none;
 }
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--cyan);
-  letter-spacing: 3px;
-  margin-top: 2px;
-  opacity: 0.7;
+  letter-spacing: 2.5px;
+  margin-top: 1px;
+  opacity: 0.85;
+  text-transform: uppercase;
 }
 
 .header-controls {
@@ -1159,40 +1184,47 @@ body::before {
 
 /* ═══ THEME SWITCHER ═══ */
 [data-theme="light"] {
-  --void: #f0f4f8;
-  --deep: #e8edf5;
-  --hull: #ffffff;
-  --plate: #f5f8fc;
-  --grid: #dde5ef;
-  --wire: #c8d5e5;
-  --text: #2d4a6b;
-  --text-bright: #0d1f35;
-  --text-dim: #7a9ab8;
-  --text-code: #0070a8;
-  --cyan: #0070a8;
-  --cyan-dim: rgba(0,112,168,0.1);
-  --cyan-glow: rgba(0,112,168,0.25);
-  --neon: #00875a;
-  --neon-dim: rgba(0,135,90,0.1);
-  --void: #f2f6fb;
+  --void: #eef0ea;
+  --deep: #e7e9e2;
+  --hull: #f7f8f4;
+  --plate: #f0f2ec;
+  --grid: #dde0d6;
+  --wire: #c9cdc0;
+  --text: #2a2c26;
+  --text-bright: #14160f;
+  --text-dim: #7c8073;
+  --text-code: #1f3fae;
+  --cyan: #1f3fae;
+  --cyan-dim: rgba(31,63,174,0.08);
+  --cyan-glow: rgba(31,63,174,0.22);
+  --neon: #256d3d;
+  --neon-dim: rgba(37,109,61,0.1);
 }
 [data-theme="light"] body {
-  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,112,168,0.05) 0%, transparent 60%);
+  background-image: none;
 }
-[data-theme="light"] body::before { display: none; }
 
 [data-theme="midnight"] {
-  --void: #09090f;
-  --deep: #0d0d18;
-  --hull: #131320;
-  --plate: #181828;
-  --grid: #1e1e32;
-  --wire: #252540;
-  --cyan: #9b8fff;
-  --cyan-dim: rgba(155,143,255,0.12);
-  --cyan-glow: rgba(155,143,255,0.3);
-  --neon: #ff8aff;
-  --neon-dim: rgba(255,138,255,0.1);
+  --void: #14120d;
+  --deep: #1a1712;
+  --hull: #211d16;
+  --plate: #262119;
+  --grid: #2e2820;
+  --wire: #3a332a;
+  --text: #d8cfba;
+  --text-bright: #f3edde;
+  --text-dim: #8f8672;
+  --text-code: #e8683f;
+  --cyan: #e8683f;
+  --cyan-dim: rgba(232,104,63,0.12);
+  --cyan-glow: rgba(232,104,63,0.3);
+  --neon: #d9c9a0;
+  --neon-dim: rgba(217,201,160,0.1);
+}
+[data-theme="midnight"] body {
+  background-image:
+    var(--scanline),
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(232,104,63,0.09) 0%, transparent 65%);
 }
 
 /* ═══ AI SETUP WIZARD ═══ */
@@ -1522,6 +1554,481 @@ body::before {
   .message.user { background: #e8f4ff !important; }
 }
 
+
+/* MARKDOWN RENDERING */
+.md-code {
+  background: var(--deep);
+  border: var(--hud-border);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-code);
+  line-height: 1.5;
+}
+.md-code code { background: none; padding: 0; }
+.message-content code {
+  background: var(--cyan-dim);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-code);
+}
+.md-list { margin: 6px 0 6px 18px; }
+.md-list li { margin: 2px 0; }
+.message-content h3, .message-content h4, .message-content h5 {
+  font-family: var(--font-display);
+  color: var(--text-bright);
+  margin: 10px 0 4px;
+  letter-spacing: 1px;
+}
+.message-content h3 { font-size: 15px; }
+.message-content h4 { font-size: 14px; }
+.message-content h5 { font-size: 13px; }
+.message-content a { color: var(--cyan); text-decoration: underline; }
+.md-spacer { height: 6px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ATELIER ÉDITORIAL — OVERRIDES FINAUX
+   La conversation devient un manuscrit annoté :
+   l'utilisateur écrit en marge (vermillon), l'IA compose le corps du texte.
+   ═══════════════════════════════════════════════════════════════ */
+
+::selection { background: var(--cyan); color: var(--hull); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--wire); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+/* — Colonne de texte centrée, comme une page imprimée — */
+#chat-container {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 48px 40px;
+  animation: pageIn 0.5s 0.15s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* — Messages : manuscrit annoté — */
+.message {
+  max-width: 86%;
+  padding: 12px 20px 14px;
+  border-radius: 0;
+  line-height: 1.72;
+  box-shadow: none;
+  animation: msgIn 0.3s cubic-bezier(0.2,0.9,0.3,1);
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateX(var(--msg-slide, -10px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.message.user {
+  --msg-slide: 10px;
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  border-right: 3px solid var(--cyan);
+  border-radius: 0;
+  padding-right: 16px;
+  color: var(--text);
+  font-style: italic;
+  box-shadow: none;
+}
+.message.user::before { display: none; }
+.message.user .msg-label { color: var(--cyan); font-style: normal; }
+
+.message.assistant {
+  --msg-slide: -10px;
+  align-self: flex-start;
+  background: var(--hull);
+  border: var(--border);
+  border-left: none;
+  border-radius: 0;
+  box-shadow: var(--shadow-print);
+  padding-left: 24px;
+}
+.message.assistant::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--ink);
+}
+
+/* lettrine : première lettre de la réponse, comme un chapitre imprimé */
+.message.assistant .message-content > div:first-child::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.9em;
+  line-height: 0.85;
+  float: left;
+  padding: 4px 8px 0 0;
+  color: var(--cyan);
+}
+
+.message-content { font-size: 16px; font-family: var(--font-body); }
+.message.user .message-content { font-size: 15.5px; }
+
+.msg-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.msg-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--wire);
+  opacity: 0.6;
+}
+.message.user .msg-label::after { background: var(--cyan); opacity: 0.35; }
+
+.msg-meta {
+  border-top: 1px solid var(--wire);
+  margin-top: 10px;
+  padding-top: 6px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.message.system {
+  border: 1px dashed var(--wire);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* — Bandeau d'accueil : la « une » — */
+.welcome-banner {
+  text-align: left;
+  border: none;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 40px 8px 32px;
+  animation: pageIn 0.5s 0.2s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+.welcome-banner .wv-logo {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 850;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -1.5px;
+  line-height: 1.02;
+  color: var(--text-bright);
+  text-shadow: none;
+  animation: riseIn 0.55s 0.3s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+.welcome-banner .wv-logo::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 10px;
+  margin-top: 14px;
+  background: var(--cyan);
+}
+.welcome-banner .wv-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-top: 16px;
+  animation: riseIn 0.55s 0.42s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+.welcome-banner p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-dim);
+  max-width: 52ch;
+  margin-top: 14px;
+  animation: riseIn 0.55s 0.54s cubic-bezier(0.2,0.9,0.3,1) both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* — Boutons : tampons d'encre — */
+.hud-btn, .btn-ghost, .btn-primary, .msg-action-btn, .agent-action-btn {
+  border-radius: 0;
+  text-transform: uppercase;
+}
+.hud-btn {
+  background: transparent;
+  border: 1px solid rgba(28,24,17,0.35);
+  color: var(--text);
+  font-weight: 500;
+}
+.hud-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--hull);
+  box-shadow: 3px 3px 0 var(--cyan);
+  transform: translate(-1px, -1px);
+}
+.hud-btn.primary, .btn-primary {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--hull);
+  box-shadow: 3px 3px 0 var(--cyan);
+}
+.hud-btn.primary:hover, .btn-primary:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--hull);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+.hud-btn.danger { border-color: rgba(176, 42, 23, 0.5); color: var(--danger); }
+.hud-btn.danger:hover { background: var(--danger); border-color: var(--danger); color: var(--hull); box-shadow: 3px 3px 0 rgba(176,42,23,0.25); }
+.btn-ghost { background: transparent; border: 1px solid rgba(28,24,17,0.3); color: var(--text); }
+.btn-ghost:hover { background: var(--ink); color: var(--hull); border-color: var(--ink); }
+.btn-ghost.danger { border-color: rgba(176,42,23,0.45); color: var(--danger); }
+.btn-ghost.danger:hover { background: var(--danger); color: var(--hull); }
+
+#send-btn {
+  background: var(--ink);
+  color: var(--hull);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 2px;
+  box-shadow: 4px 4px 0 var(--cyan);
+  transition: var(--transition);
+}
+#send-btn:hover:not(:disabled) {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+#send-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--cyan); }
+
+/* — Sélecteurs & champs : filets d'imprimerie — */
+.hud-select {
+  background: transparent;
+  border: 1px solid rgba(28,24,17,0.3);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.hud-select:hover, .hud-select:focus {
+  border-color: var(--cyan);
+  box-shadow: none;
+  background: var(--hull);
+}
+
+.field-input {
+  background: var(--hull);
+  border: 1px solid var(--wire);
+  border-radius: 0;
+  transition: var(--transition);
+}
+.field-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--cyan-dim);
+  outline: none;
+}
+
+#user-input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  background: var(--hull);
+  border: 1px solid var(--wire);
+  border-radius: 0;
+}
+#user-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-dim); }
+
+/* — Modales : cartes imprimées à double filet — */
+.modal-box {
+  background: var(--hull);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: var(--shadow-print), 0 0 0 4px var(--hull), 0 0 0 5px rgba(28,24,17,0.35);
+}
+.corner-deco { border-color: var(--cyan) !important; }
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-bright);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+}
+.modal-header { border-bottom: none; }
+.section-title { color: var(--cyan); }
+
+/* — Toasts : papier glissé — */
+.toast {
+  background: var(--hull);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--cyan);
+  border-radius: 0;
+  box-shadow: var(--shadow-print);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.success { border-left-color: var(--success); }
+
+/* — Frappe en cours : points d'encre — */
+.typing-indicator { background: transparent; border: none; padding: 6px 20px; }
+.typing-dot {
+  background: var(--ink);
+  border-radius: 50%;
+  animation: inkPulse 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; background: var(--cyan); }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes inkPulse {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* — Panneaux latéraux : feuillets — */
+#archives-panel, #memory-panel {
+  background: var(--hull);
+  border-left: 1px solid var(--ink);
+  box-shadow: -12px 0 40px rgba(28,24,17,0.12);
+}
+.archive-item, .memory-item, .agent-preview {
+  border-radius: 0;
+  border-bottom: 1px solid var(--grid);
+}
+.archive-item:hover, .agent-preview:hover { background: var(--plate); }
+.archive-item.active-chat {
+  background: var(--plate);
+  border-left: 3px solid var(--cyan);
+}
+
+/* — Bulles de code : encre bleue sur papier — */
+.md-code {
+  background: var(--deep);
+  border: 1px solid var(--wire);
+  border-left: 3px solid var(--neon);
+  border-radius: 0;
+  font-family: var(--font-mono);
+}
+.message-content code {
+  background: var(--neon-dim);
+  color: var(--neon);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 1px 5px;
+}
+.message-content h3, .message-content h4, .message-content h5 {
+  font-family: var(--font-display);
+  color: var(--text-bright);
+  letter-spacing: -0.2px;
+}
+.message-content a { color: var(--neon); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* — Statut : tampon — */
+.status-pill {
+  border-radius: 0;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.status-pill.active { border-color: var(--success); color: var(--success); background: transparent; }
+
+/* — Métrique contexte — */
+.context-bar-fill { border-radius: 0; }
+
+/* — Markdown listes : puces vermillon — */
+.md-list li::marker { color: var(--cyan); }
+
+/* — Entrée initiale des messages listés (stagger léger) — */
+.welcome-banner ~ .message { animation-delay: 0.05s; }
+
+/* ═══════ VOANH ADVANCED — RESPONSIVE / ACCESSIBILITÉ ═══════ */
+:root { color-scheme: light; }
+[data-theme="midnight"] { color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; min-height: 100svh; }
+button, input, select, textarea { font: inherit; }
+button, [role="button"], select { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 3px; }
+#voanh-header { padding-inline: clamp(10px, 2vw, 20px); }
+#chat-container { padding: clamp(12px, 3vw, 24px); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+#input-area { padding: 10px clamp(8px, 2vw, 16px) max(10px, env(safe-area-inset-bottom)); }
+.message { max-width: min(88%, 900px); overflow-wrap: anywhere; }
+#memory-panel, #archives-panel { width: min( min(340px, calc(100vw - 24px)), 92vw); max-height: min(70dvh, 620px); overflow: auto; }
+#memory-panel { right: max(12px, env(safe-area-inset-right)); }
+#archives-panel { left: max(12px, env(safe-area-inset-left)); }
+#user-input { min-width: 0; max-height: min(28dvh, 220px); font-size: 16px; }
+#send-btn, #voice-btn, .hud-btn, .msg-action-btn { min-height: 42px; }
+#send-btn { padding-inline: clamp(12px, 3vw, 20px); }
+#file-preview-bar { max-width: 100%; overflow-wrap: anywhere; }
+#file-preview-bar strong { overflow-wrap: anywhere; }
+img, video, canvas { max-width: 100%; }
+.modal, .modal-content { max-width: 100vw; }
+@supports (height: 100dvh) { html, body { height: 100dvh; } }
+@media (max-width: 760px) {
+  #voanh-header { height: auto; min-height: 56px; gap: 8px; }
+  .brand-name { font-size: clamp(14px, 4vw, 19px); letter-spacing: clamp(2px, 1vw, 5px); }
+  .brand-sub { font-size: 8px; letter-spacing: 1.5px; }
+  .header-controls { min-width: 0; }
+  .message { max-width: 94%; padding: 12px 13px; }
+  #input-area { gap: 7px; align-items: flex-end; }
+  #voice-btn { width: 42px; height: 42px; }
+  #send-btn { min-height: 42px; font-size: 11px; padding-inline: 12px; }
+  #memory-toggle, #archives-btn { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  #memory-panel, #archives-panel { bottom: calc(126px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .brand-sub { display: none; }
+  #send-btn { letter-spacing: 0; }
+  .status-pill { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (hover: none) { .msg-actions { display: flex; } }
+
+/* ======= CENTRE DE CLÉS API ======= */
+.key-card { border: 1px solid var(--grid); background: var(--plate); border-radius: var(--r-lg); padding: 14px 16px; margin-bottom: 14px; }
+.key-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.key-card-head .field-label { margin: 0; }
+.key-status { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--wire); color: var(--text-dim); white-space: nowrap; }
+.key-status.ok { border-color: var(--success); color: var(--success); }
+.key-row { display: flex; gap: 8px; }
+.key-eye { background: var(--hull); border: var(--hud-border); color: var(--text-dim); width: 42px; min-height: 42px; border-radius: var(--r-lg); cursor: pointer; flex-shrink: 0; font-size: 15px; }
+.key-eye:hover { color: var(--cyan); border-color: var(--cyan); }
+.key-feedback { font-size: 11px; line-height: 1.6; margin-top: 7px; color: var(--text-dim); }
+.key-feedback.ok { color: var(--success); }
+.key-feedback.warn { color: #ffb020; }
+.key-feedback.err { color: var(--danger); }
+.key-feedback a { color: var(--cyan-text); }
+.key-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+/* ======= CONTRASTES WCAG AA + PERF RENDU ======= */
+:root { --cyan-text: #b03415; }
+[data-theme="midnight"] { --cyan-text: #e8683f; }
+[data-theme="light"] { --cyan-text: #1f3fae; }
+.key-docs-link { color: var(--cyan-text); font-size: 10px; }
+.modal-body a, .info-block a, .step-list a { color: var(--cyan-text); }
+.section-title { color: var(--cyan-text); }
+.message { content-visibility: auto; contain-intrinsic-size: auto 140px; }
 </style>
 </head>
 <body>
@@ -1560,9 +2067,9 @@ body::before {
   <div class="header-right">
     <span class="status-pill" id="api-status"><span class="status-dot"></span>OFFLINE</span>
     <select class="hud-select" id="theme-select">
-      <option value="cyber">◈ CYBER</option>
-      <option value="midnight">◈ MIDNIGHT</option>
-      <option value="light">◈ LIGHT</option>
+      <option value="cyber">◈ ÉDITION (DÉFAUT)</option>
+      <option value="midnight">◈ NOCTURNE</option>
+      <option value="light">◈ JOURNAL</option>
     </select>
     <button class="hud-btn primary" id="open-api-modal">⬡ API KEY</button>
     <button class="hud-btn" id="open-agent-modal">⚙ AGENT</button>
@@ -1578,9 +2085,9 @@ body::before {
   <div class="mobile-row">
     <span class="status-pill" id="api-status-mob"><span class="status-dot"></span>OFFLINE</span>
     <select class="hud-select" id="theme-select-mob" style="flex:1">
-      <option value="cyber">◈ CYBER</option>
-      <option value="midnight">◈ MIDNIGHT</option>
-      <option value="light">◈ LIGHT</option>
+      <option value="cyber">◈ ÉDITION (DÉFAUT)</option>
+      <option value="midnight">◈ NOCTURNE</option>
+      <option value="light">◈ JOURNAL</option>
     </select>
   </div>
   <!-- Row 2 : Modèle + Agent -->
@@ -1654,16 +2161,25 @@ body::before {
     <div class="corner-deco corner-bl"></div>
     <div class="corner-deco corner-br"></div>
     <div class="modal-header">
-      <div class="modal-title">⬡ ACTIVATION API MISTRAL</div>
+      <div class="modal-title">⬡ ACTIVATION API — MISTRAL & IA OPEN SOURCE</div>
       <button class="modal-close" id="close-api-modal">✕</button>
     </div>
     <div class="modal-body">
 
       <!-- FORMULAIRE -->
-      <div class="field-group">
-        <label class="field-label">🔑 Clé API Mistral</label>
-        <input type="password" class="field-input" id="api-key-input" placeholder="Collez votre clé ici…">
-        <div class="field-hint">Format : min. 20 caractères — ex. <code style="font-family:var(--font-mono);color:var(--text-code);font-size:11px">sk-xxxxxxxxxxxxxxxxxxxxxxxx</code></div>
+      <div class="key-card" id="mistral-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🔑 Clé API Mistral <em style="color:var(--text-dim);font-style:normal;font-size:10px">— requise pour les modèles Mistral</em></label>
+          <span class="key-status" id="mistral-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="api-key-input" placeholder="32 caractères alphanumériques — collez la cléentière…" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="mistral-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="mistral-key-feedback">Format attendu : 32 caractères alphanumériques, sans préfixe — obtenez-la gratuitement sur <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer">console.mistral.ai</a> → API Keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="mistral-test-key" style="flex-shrink:0">🔍 TESTER LA CLÉ</button>
+        </div>
       </div>
       <div class="btn-row" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:20px">
         <button class="btn-ghost" id="close-api-modal-2">Annuler</button>
@@ -1672,7 +2188,91 @@ body::before {
       </div>
 
       <!-- SÉPARATEUR -->
-      <div class="section-title">GUIDE D'ACTIVATION — ACCÈS GRATUIT</div>
+      <div class="section-title">MODÈLES OPEN SOURCE — TIERS GRATUITS</div>
+
+      <div class="info-block" style="margin-bottom:14px">
+        <strong>✦ IA open source gratuite en 1 clic</strong><br>
+        Les modèles <em>open-weights</em> (Llama, DeepSeek, GPT-OSS, Gemma…) ci-dessous passent par des fournisseurs à <strong>tier gratuit</strong> avec une API compatible OpenAI. Sélectionnez-les dans le menu de modèles après avoir collé la clé correspondante. Clé optionnelle : la clé Mistral seule suffit pour tous les modèles Mistral.
+      </div>
+
+      <div class="key-card" id="groq-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🦙 Clé API Groq — Llama, GPT-OSS, DeepSeek R1 <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="groq-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="groq-key-input" placeholder="gsk_… (commence par gsk_)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="groq-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="groq-key-feedback">Format attendu : commence par <code>gsk_</code> — recopiez la cléentière depuis console.groq.com/keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-groq-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-groq-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="groq-test-key" style="flex-shrink:0">🔍 TESTER</button>
+        </div>
+      </div>
+
+      <div class="key-card" id="openrouter-key-card">
+        <div class="key-card-head">
+          <label class="field-label">🐋 Clé API OpenRouter — DeepSeek, Llama, Gemma :free <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="openrouter-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="openrouter-key-input" placeholder="sk-or-v1-… (commence par sk-or-v1-)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="openrouter-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="openrouter-key-feedback">Format attendu : commence par <code>sk-or-v1-</code> suivi de caractères hexadécimaux — recopiez la cléentière depuis openrouter.ai/settings/keys.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-openrouter-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-openrouter-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="openrouter-test-key" style="flex-shrink:0">🔍 TESTER</button>
+        </div>
+      </div>
+
+      <div class="key-card" id="cerebras-key-card">
+        <div class="key-card-head">
+          <label class="field-label">⚡ Clé API Cerebras — Llama à latence minimale <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">→ obtenir gratuitement</a></label>
+          <span class="key-status" id="cerebras-key-status">NON CONFIGURÉE</span>
+        </div>
+        <div class="key-row">
+          <input type="password" class="field-input" id="cerebras-key-input" placeholder="csk-… (commence par csk-)" style="flex:1" autocomplete="off" spellcheck="false">
+          <button class="key-eye" id="cerebras-key-eye" type="button" title="Afficher / masquer la clé">👁</button>
+        </div>
+        <div class="key-feedback" id="cerebras-key-feedback">Format attendu : commence par <code>csk-</code> — recopiez la cléentière depuis cloud.cerebras.ai.</div>
+        <div class="key-actions">
+          <button class="btn-ghost" id="save-cerebras-key" style="flex-shrink:0">💾 ENREGISTRER</button>
+          <button class="btn-ghost danger" id="delete-cerebras-key" style="flex-shrink:0">🗑 SUPPRIMER</button>
+          <button class="btn-ghost" id="cerebras-test-key" style="flex-shrink:0">🔍 TESTER</button>
+        </div>
+      </div>
+
+      <!-- GUIDE RAPIDE -->
+      <div class="section-title">OBTENIR CHAQUE CLÉ — EN 30 SECONDES</div>
+      <div class="info-block" style="margin-bottom:14px">
+        <strong>🔑 Mistral</strong> — <a href="https://console.mistral.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">console.mistral.ai</a> : créez un compte → « API Keys » → « Create new key » → copiez (32 caractères, affichée une seule fois).<br>
+        <strong>🦙 Groq</strong> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">console.groq.com/keys</a> : « Create API Key » → copiez (commence par <code>gsk_</code>).<br>
+        <strong>🐋 OpenRouter</strong> — <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="key-docs-link">openrouter.ai/settings/keys</a> : « Create Key » → copiez (commence par <code>sk-or-v1-</code>).<br>
+        <strong>⚡ Cerebras</strong> — <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer" class="key-docs-link">cloud.cerebras.ai</a> : « API Keys » → « Create » → copiez (commence par <code>csk-</code>).<br>
+        <span style="color:var(--text-dim)">⚠️ Ne quittez pas la page sans copier la clé et ne la partagez jamais — chaque fournisseur permet de la révoquer et d'en créer une nouvelle gratuitement.</span>
+      </div>
+
+      <div class="success-block" style="margin-bottom:16px">
+        <strong>🔒 Persistance locale</strong><br>
+        Toutes les clés (Mistral, Groq, OpenRouter, Cerebras) sont stockées uniquement dans le stockage local de votre navigateur (aucun cookie) et ne sont envoyées qu'au fournisseur correspondant.
+      </div>
+
+      <!-- WEBHOOK DE PARTAGE -->
+      <div class="field-group">
+        <label class="field-label">⤴ Webhook de partage — Discord ou Slack <em style="color:var(--text-dim);font-style:normal;font-size:10px">(optionnel)</em></label>
+        <div style="display:flex;gap:8px">
+          <input type="url" class="field-input" id="share-webhook-input" placeholder="https://discord.com/api/webhooks/… ou https://hooks.slack.com/…" style="flex:1">
+          <button class="btn-ghost" id="save-share-webhook" style="flex-shrink:0">💾</button>
+        </div>
+        <div class="field-hint">Active le bouton « ⤴ PARTAGER » sur les réponses de l'IA. L'URL reste dans votre navigateur.</div>
+      </div>
+
+      <!-- SÉPARATEUR -->
+      <div class="section-title">GUIDE D'ACTIVATION MISTRAL — ACCÈS GRATUIT</div>
 
       <!-- INFO TUTORIEL -->
       <div class="info-block" style="margin-top:12px">
@@ -1696,12 +2296,12 @@ body::before {
       </ol>
 
       <div class="success-block">
-        <strong>🔒 Persistance garantie 365 jours</strong><br>
-        Votre clé API est stockée dans un cookie sécurisé <strong>ET</strong> dans le stockage local de votre navigateur. Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.mistral.ai</code>.
+        <strong>ℹ️ Quotas Free Tier Mistral</strong><br>
+        Le Free Tier Mistral donne accès aux modèles sans carte bancaire. Consultez <code>console.mistral.ai</code> → Dashboard pour suivre vos quotas en temps réel.
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--text-dim);text-align:center">
-        Documentation officielle : <a href="https://docs.mistral.ai" target="_blank" style="color:var(--cyan)">docs.mistral.ai</a>
+        Documentation officielle : <a href="https://docs.mistral.ai" target="_blank" class="key-docs-link">docs.mistral.ai</a>
       </div>
     </div>
   </div>
@@ -1918,7 +2518,7 @@ body::before {
       <div class="wizard-subtitle">Votre IA personnelle, configurée selon votre vision.<br>Commençons par activer votre accès Mistral.</div>
       <div class="field-group">
         <label class="field-label">🔑 Clé API Mistral <span style="color:var(--danger)">*</span></label>
-        <input type="password" class="field-input" id="wizard-api-key" placeholder="Collez votre clé API Mistral ici…">
+        <input type="password" class="field-input" id="wizard-api-key" placeholder="32 caractères alphanumériques — collez la cléentière…">
         <div class="field-hint">Obtenez votre clé gratuite sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--cyan)">console.mistral.ai</a> → API Keys</div>
       </div>
       <div class="btn-row" style="border-top:none;padding-top:0">
@@ -2091,38 +2691,54 @@ body::before {
 // CONFIG
 // ════════════════════════════════════════
 const MODELS = [
-  { id:"mistral-large-2512",          name:"🔥 Mistral Omega — Le Plus Puissant",  badge:"🔥 Puissant",  desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-medium-2508",         name:"⚡ Mistral Zenith — Meilleur Ratio",   badge:"⚡ Rapide",    desc:"Meilleur rapport qualité/vitesse pour usage quotidien",       tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"codestral-2508",              name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",      desc:"Expert génération et optimisation de code, tous langages",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-2512",               name:"💻 DevMind Ultra — Dev Full-Stack",    badge:"💻 Dev",       desc:"Développement full-stack, architecture, debugging avancé",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-medium-2507",        name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",       desc:"Équilibre parfait pour le développement quotidien",           tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"devstral-small-2507",         name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",    desc:"Rapide et léger pour tâches dev simples",                     tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-8b-2512",           name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",    desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-3b-2512",           name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",     desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-14b-2512",          name:"🔥 MiniTitan 14B — Haute Performance", badge:"🔥 Puissant",  desc:"Performance dense, efficacité maximale, meilleur 14B",        tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"magistral-medium-2509",       name:"🔥 MagiCore — Raisonnement",          badge:"🔥 Raisonnement", desc:"Puissance maîtrisée pour raisonnement et analyse",          tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"magistral-small-2509",        name:"⚡ MagiSwift — Raisonnement Rapide",  badge:"⚡ Rapid-Reason", desc:"Raisonnement rapide et précis, contexte 1B",               tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"mistral-medium-2505",         name:"🔥 Mistral Equinox — Contexte Long",  badge:"🔥 Long ctx",  desc:"Contexte 375k tokens, analyses de longs documents",           tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"mistral-small-2506",          name:"⚡ Mistral Flash — Instantané",       badge:"⚡ Flash",     desc:"Réponses instantanées, faible latence, très économique",       tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-small-2603",          name:"⚡ Mistral Nova — Contexte Long",     badge:"⚡ Long ctx",  desc:"Contexte très large 375k, analyse de longues conversations",  tokens:375000, ctx:"-",    temp:1.44 },
-  { id:"labs-mistral-small-creative", name:"✨ CreatiFlow — Créatif",             badge:"✨ Créatif",   desc:"Explosion créative pour brainstorming et idées innovantes",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"open-mistral-nemo",           name:"⚡ Nemo OpenCore — Open Source",      badge:"⚡ Open",      desc:"Polyvalent, open-source, fiable et gratuit",                  tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"pixtral-12b-2409",            name:"👁 Pixtral Vision — Analyse Images",  badge:"👁 Vision",    desc:"Analyse visuelle multimodale, comprend images et texte",       tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"pixtral-large-2411",          name:"👁 Pixtral OmniSight — Vision Pro",   badge:"👁 Vision Pro", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"voxtral-mini-2507",           name:"🎵 Voxtral Echo — Audio Léger",       badge:"🎵 Audio",     desc:"Traitement audio, transcription légère et précise",            tokens:50000,  ctx:"4M",   temp:0.42, audio:true },
-  { id:"voxtral-small-2507",          name:"🎵 Voxtral Sonic — Audio Rapide",     badge:"🎵 Audio",     desc:"Audio rapide, transcription intelligente multi-langues",       tokens:50000,  ctx:"4M",   temp:0.42, audio:true }
+  { id:"mistral-large-latest",   name:"🔥 Mistral Large — Le Plus Puissant",  badge:"🔥 Puissant",   provider:"mistral", desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"mistral-medium-latest",  name:"⚡ Mistral Medium — Meilleur Ratio",   badge:"⚡ Rapide",     provider:"mistral", desc:"Meilleur rapport qualité/vitesse pour usage quotidien",      tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"codestral-latest",       name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",       provider:"mistral", desc:"Expert génération et optimisation de code, tous langages",   tokens:262144, ctx:"256K", temp:0.48 },
+  { id:"devstral-medium-2507",   name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",        provider:"mistral", desc:"Équilibre parfait pour le développement quotidien",          tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"devstral-small-2507",    name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",     provider:"mistral", desc:"Rapide et léger pour tâches dev simples",                    tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-8b-2410",      name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",     provider:"mistral", desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"ministral-3b-2410",      name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",      provider:"mistral", desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",  tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"magistral-medium-latest",name:"🔥 MagiCore — Raisonnement",           badge:"🔥 Raisonnement", provider:"mistral", desc:"Puissance maîtrisée pour raisonnement et analyse",         tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"magistral-small-latest", name:"⚡ MagiSwift — Raisonnement Rapide",   badge:"⚡ Rapid-Reason", provider:"mistral", desc:"Raisonnement rapide et précis, contexte compact",          tokens:40960,  ctx:"40K",  temp:0.48 },
+  { id:"mistral-small-latest",   name:"⚡ Mistral Flash — Instantané",        badge:"⚡ Flash",      provider:"mistral", desc:"Réponses instantanées, faible latence, très économique",     tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"open-mistral-nemo",      name:"⚡ Nemo OpenCore — Open Source",       badge:"⚡ Open",       provider:"mistral", desc:"Polyvalent, open-weights, fiable et gratuit",                tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"pixtral-12b-2409",       name:"👁 Pixtral Vision — Analyse Images",   badge:"👁 Vision",     provider:"mistral", desc:"Analyse visuelle multimodale, comprend images et texte",     tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"pixtral-large-latest",   name:"👁 Pixtral OmniSight — Vision Pro",    badge:"👁 Vision Pro", provider:"mistral", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:131072, ctx:"128K", temp:0.42, vision:true },
+  { id:"voxtral-mini-2507",      name:"🎵 Voxtral Echo — Audio Léger",        badge:"🎵 Audio",      provider:"mistral", desc:"Traitement audio, transcription légère et précise",          tokens:131072, ctx:"128K", temp:0.42, audio:true },
+  { id:"voxtral-small-2507",     name:"🎵 Voxtral Sonic — Audio Rapide",      badge:"🎵 Audio",      provider:"mistral", desc:"Audio rapide, transcription intelligente multi-langues",     tokens:131072, ctx:"128K", temp:0.42, audio:true },
+  { id:"llama-3.3-70b-versatile",            name:"🦙 Llama 3.3 70B — Groq (Open Source)",        badge:"🦙 Open", provider:"groq",       desc:"Llama 3.3 70B open-weights, inférence ultra-rapide sur Groq",      tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"llama-3.1-8b-instant",               name:"⚡ Llama 3.1 8B — Groq (Open Source)",         badge:"⚡ Open", provider:"groq",       desc:"Llama 3.1 8B open-weights, réponses quasi instantanées",           tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"openai/gpt-oss-120b",                name:"🧠 GPT-OSS 120B — Groq (Open Source)",         badge:"🧠 Open", provider:"groq",       desc:"GPT-OSS 120B open-weights d'OpenAI, raisonnement avancé",          tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"deepseek-r1-distill-llama-70b",      name:"🧠 DeepSeek R1 Distill 70B — Groq (Open Source)", badge:"🧠 Open", provider:"groq",    desc:"DeepSeek R1 distillé sur Llama 70B, raisonnement open-weights",    tokens:131072, ctx:"128K", temp:0.6 },
+  { id:"llama-3.3-70b",                      name:"🦙 Llama 3.3 70B — Cerebras (Open Source)",    badge:"🦙 Open", provider:"cerebras",   desc:"Llama 3.3 70B open-weights, la latence la plus basse du marché",   tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"llama3.1-8b",                        name:"⚡ Llama 3.1 8B — Cerebras (Open Source)",     badge:"⚡ Open", provider:"cerebras",   desc:"Llama 3.1 8B open-weights, débit extrême sur wafer-scale",         tokens:131072, ctx:"128K", temp:0.42 },
+  { id:"deepseek/deepseek-chat-v3-0324:free",    name:"🐋 DeepSeek V3 — OpenRouter (Open Source)",   badge:"🐋 Open", provider:"openrouter", desc:"DeepSeek V3 open-weights, polyvalent, gratuit via OpenRouter",     tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"deepseek/deepseek-r1:free",              name:"🧠 DeepSeek R1 — OpenRouter (Open Source)",   badge:"🧠 Open", provider:"openrouter", desc:"DeepSeek R1 open-weights, raisonnement chaîne-de-pensée",          tokens:131072, ctx:"128K", temp:0.6 },
+  { id:"meta-llama/llama-3.3-70b-instruct:free", name:"🦙 Llama 3.3 70B — OpenRouter (Open Source)", badge:"🦙 Open", provider:"openrouter", desc:"Llama 3.3 70B open-weights, polyvalent, gratuit via OpenRouter",   tokens:131072, ctx:"128K", temp:0.48 },
+  { id:"google/gemma-3-27b-it:free",             name:"💎 Gemma 3 27B — OpenRouter (Open Source)",   badge:"💎 Open", provider:"openrouter", desc:"Gemma 3 27B open-weights de Google, efficace et multilingue",      tokens:131072, ctx:"128K", temp:0.42 }
 ];
 
 const DB_NAME = "VOANH_AI_DB";
 const DB_VERSION = 3;
+
+// ═══════════════════════════════════════════════════════════════
+// FOURNISSEURS — modèles open source sur tiers gratuits (API compatibles OpenAI)
+// ═══════════════════════════════════════════════════════════════
+const PROVIDERS = {
+  mistral:    { label: "Mistral AI",  endpoint: "https://api.mistral.ai/v1/chat/completions",      modelsUrl: "https://api.mistral.ai/v1/models",      docs: "https://console.mistral.ai" },
+  groq:       { label: "Groq",        endpoint: "https://api.groq.com/openai/v1/chat/completions", modelsUrl: "https://api.groq.com/openai/v1/models", docs: "https://console.groq.com/keys" },
+  openrouter: { label: "OpenRouter",  endpoint: "https://openrouter.ai/api/v1/chat/completions",   modelsUrl: "https://openrouter.ai/api/v1/models",   docs: "https://openrouter.ai/settings/keys" },
+  cerebras:   { label: "Cerebras",    endpoint: "https://api.cerebras.ai/v1/chat/completions",     modelsUrl: "https://api.cerebras.ai/v1/models",     docs: "https://cloud.cerebras.ai" }
+};
 
 let state = {
   apiKey: null,
   chatId: null,
   messages: [],
   agent: null,
-  model: "codestral-2508",
+  model: "codestral-latest",
   globalMemories: [],
+  providerKeys: { groq: null, openrouter: null, cerebras: null },
   aiConfig: null, // {name, goal} from wizard
   attachedFile: null  // {type, data, name, mimeType}
 };
@@ -2134,6 +2750,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const uuid = () => crypto.randomUUID();
 const now = () => Date.now();
+const safeId = id => String(id || '').replace(/[^A-Za-z0-9_-]/g, '');
 
 const escapeHtml = t => (t||'')
   .replace(/&/g,"&amp;")
@@ -2150,32 +2767,65 @@ const toast = (msg, type = "info") => {
   setTimeout(() => t.remove(), 3800);
 };
 
-// Stockage persistant API key : cookie 365j + localStorage fallback
-const setCookie = (n, v, d = 365) => {
-  try {
-    const e = new Date(); e.setDate(e.getDate() + d);
-    document.cookie = `${n}=${encodeURIComponent(v)};expires=${e.toUTCString()};path=/;SameSite=Strict`;
-  } catch(err) {}
-  try { localStorage.setItem('voanh_' + n, v); } catch(err) {}
+// Stockage de la clé API : localStorage uniquement (pas de cookie — réduit la surface d'exfiltration)
+const persistApiKey = v => {
+  try { localStorage.setItem('voanh_mistral_api_key', v); } catch(err) {}
 };
-const getCookie = n => {
-  // Priorité : cookie, puis localStorage
-  try {
-    const m = document.cookie.match('(^|;)\\s*' + n + '\\s*=\\s*([^;]+)');
-    if (m) return decodeURIComponent(m.pop());
-  } catch(err) {}
-  try { const v = localStorage.getItem('voanh_' + n); if (v) return v; } catch(err) {}
-  return null;
+const readApiKey = () => {
+  try { return localStorage.getItem('voanh_mistral_api_key'); } catch(err) { return null; }
 };
-const deleteCookie = n => {
-  try { document.cookie = `${n}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict`; } catch(err) {}
-  try { localStorage.removeItem('voanh_' + n); } catch(err) {}
+const clearApiKey = () => {
+  try { localStorage.removeItem('voanh_mistral_api_key'); } catch(err) {}
+  try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
 };
+const getProviderKey = p => {
+  if (p === 'mistral') return state.apiKey;
+  try { return localStorage.getItem('voanh_' + p + '_api_key'); } catch(err) { return null; }
+};
+const setProviderKey = (p, v) => {
+  try { localStorage.setItem('voanh_' + p + '_api_key', v); } catch(err) {}
+};
+const clearProviderKey = p => {
+  try { localStorage.removeItem('voanh_' + p + '_api_key'); } catch(err) {}
+};
+const providerForModel = modelId => (MODELS.find(m => m.id === modelId) || {}).provider || 'mistral';
+const getActiveKey = modelId => getProviderKey(providerForModel(modelId));
 
 const isValidApiKey = k => {
   const c = k.trim();
   if (c.length < 20) return false;
   return /^[A-Za-z0-9\-_]{20,}$/.test(c);
+};
+
+// ========== Validation temps réelle du format des clés API ==========
+const KEY_RULES = {
+  mistral:    { label: "Mistral",    prefix: "",         regex: /^[A-Za-z0-9]{32}$/,             hint: "32 caract\u00e8res alphanum\u00e9riques, sans pr\u00e9fixe" },
+  groq:       { label: "Groq",       prefix: "gsk_",      regex: /^gsk_[A-Za-z0-9\-_]{20,}$/,     hint: "commence par \u00ab gsk_ \u00bb" },
+  openrouter: { label: "OpenRouter", prefix: "sk-or-v1-", regex: /^sk-or-v1-[A-Za-z0-9\-_]{20,}$/, hint: "commence par \u00ab sk-or-v1- \u00bb" },
+  cerebras:   { label: "Cerebras",   prefix: "csk-",      regex: /^csk-[A-Za-z0-9\-_]{20,}$/,     hint: "commence par \u00ab csk- \u00bb" }
+};
+const validateKeyFormat = (p, raw) => {
+  const k = (raw || "").trim();
+  const r = KEY_RULES[p] || { label: p, prefix: "", regex: /^[A-Za-z0-9\-_]{20,}$/, hint: "20 caract\u00e8res minimum" };
+  if (!k) return { state: "empty", ok: false, msg: `Format attendu : ${r.hint}.` };
+  if (r.prefix && !k.startsWith(r.prefix)) return { state: "err", ok: false, msg: `❌ Format incorrect \u2014 les cl\u00e9s ${r.label} commencent toujours par \u00ab ${r.prefix} \u00bb. Recopiez la cl\u00e9 compl\u00e8te depuis ${PROVIDERS[p].docs}.` };
+  if (/\s/.test(k)) return { state: "err", ok: false, msg: `❌ La cl\u00e9 contient un espace \u2014 recopiez-la à nouveau sans espaces.` };
+  if (!r.regex.test(k)) {
+    if (k.length < 20) return { state: "warn", ok: false, msg: `⏳ La cl\u00e9 semble tronqu\u00e9e (${k.length} caract\u00e8res). ${r.label} : ${r.hint}.` };
+    if (p === "mistral" && /^[A-Za-z0-9\-_]{20,}$/.test(k)) return { state: "warn", ok: true, msg: `⚠️ Format inhabituel pour Mistral (attendu : 32 caract\u00e8res alphanum\u00e9riques). Enregistrement possible, mais v\u00e9rifiez la cl\u00e9 en cas d'erreur API.` };
+    return { state: "err", ok: false, msg: `❌ Caract\u00e8res inhabituels \u2014 une cl\u00e9 ${r.label} ne contient que lettres, chiffres, tirets et underscores.` };
+  }
+  return { state: "valid", ok: true, msg: `✔ Format valide \u2014 cliquez sur ENREGISTRER pour l'activer.` };
+};
+const updateKeyBadge = (p, inputEl) => {
+  const badge = document.getElementById(p + "-key-status");
+  if (!badge) return;
+  const stored = p === "mistral" ? (state.apiKey || "") : (state.providerKeys[p] || "");
+  const current = inputEl ? inputEl.value.trim() : "";
+  const shown = current || stored;
+  if (!shown) { badge.textContent = "NON CONFIGUR\u00c9E"; badge.className = "key-status"; return; }
+  badge.textContent = `CONFIGUR\u00c9E \u00b7\u00b7\u00b7\u00b7${shown.slice(-4)}`;
+  badge.className = "key-status ok";
 };
 
 // ════════════════════════════════════════
@@ -2250,11 +2900,24 @@ const memory = {
     toast("Mémoire globale effacée", "success");
   },
   getRelevant: (query, limit = 5) => {
-    if (!state.globalMemories?.length) return [];
-    const q = query.toLowerCase();
+    if (!state.globalMemories?.length || !query) return [];
+    const q = String(query).toLowerCase();
+    const words = q.split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3);
+    if (!words.length) return [];
     return state.globalMemories
-      .map(m => ({ ...m, score:(m.content.toLowerCase().includes(q)?2:0) + ((m.tags||[]).some(t=>q.includes(t.toLowerCase()))?1:0) + (m.importance||1) }))
-      .filter(m => m.score > 0)
+      .map(m => {
+        const content = (m.content||'').toLowerCase();
+        const tags = (m.tags||[]).map(t => String(t).toLowerCase());
+        const base = m.importance || 1;
+        let score = base;
+        if (q && content.includes(q)) score += 2;
+        words.forEach(w => {
+          if (content.includes(w)) score += 1;
+          if (tags.some(t => t === w || t.includes(w) || w.includes(t))) score += 1;
+        });
+        return { ...m, score };
+      })
+      .filter(m => m.score > (m.importance || 1))
       .sort((a,b) => b.score - a.score)
       .slice(0, limit)
       .map(m => `[MEM:${(m.tags||[]).join(',')}] ${m.content}`);
@@ -2270,7 +2933,7 @@ function renderMemoryList() {
   list.innerHTML = state.globalMemories.slice(-12).reverse().map(m => `
     <div class="memory-item">
       <div class="content">${escapeHtml(m.content)}</div>
-      <div class="actions"><button onclick="memoryDelete('${m.id}')">✕</button></div>
+      <div class="actions"><button onclick="memoryDelete('${safeId(m.id)}')">✕</button></div>
     </div>
   `).join('');
 }
@@ -2299,7 +2962,192 @@ window.saveToMemory = async ts => {
   toast("Ajouté à la mémoire globale", "success");
 };
 
+// ========== Health check clé : TESTER la clé + connectivité auprès du fournisseur ==========
+window.testProviderKey = async (p) => {
+  const btn = document.getElementById(p + '-test-key');
+  const fb = document.getElementById(p + '-key-feedback');
+  const prov = PROVIDERS[p];
+  if (!prov) return;
+  const key = p === 'mistral' ? (state.apiKey || '') : (state.providerKeys[p] || '');
+  const showErr = (cls, msg) => { if (fb) { fb.className = 'key-feedback ' + cls; fb.innerHTML = msg; } };
+  if (!key) { showErr('err', `❌ Aucune clé à tester — enregistrez d'abord une clé ${prov.label}.`); return; }
+  if (!navigator.onLine) { showErr('err', `❌ Hors ligne — impossible de tester la clé, vérifiez votre connexion.`); return; }
+  if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = `⏳ TEST…`; }
+  try {
+    const res = await fetch(prov.modelsUrl, { headers: { 'Authorization': `Bearer ${key}` } });
+    if (res.ok) {
+      let n = 0;
+      try { const j = await res.json(); n = (j.data || []).length; } catch(err) {}
+      showErr('ok', `✔ Clé acceptée par ${prov.label}${n ? ` — ${n} modèles disponibles.` : '.'}`);
+      toast(`Clé ${prov.label} valide — connexion confirmée.`, 'success');
+    } else if (res.status === 401 || res.status === 403) {
+      showErr('err', `❌ Clé refusée par ${prov.label} (HTTP ${res.status}) — vérifiez qu'elle est complète et active sur ${prov.docs}.`);
+      toast(`Clé ${prov.label} refusée (HTTP ${res.status}).`, 'error');
+    } else if (res.status === 429) {
+      showErr('warn', `⏳ Clé acceptée mais quota atteint (429) — réessayez dans un instant.`);
+    } else {
+      showErr('err', `❌ ${prov.label} a répondu HTTP ${res.status} — réessayez plus tard.`);
+    }
+  } catch(err) {
+    showErr('err', `❌ ${prov.label} injoignable — vérifiez votre connexion puis recommencez.`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || `🔍 TESTER`; }
+  }
+};
+
+// ========== Partage d'une réponse vers webhook Discord/Slack ==========
+window.shareMsg = async ts => {
+  const el = document.getElementById('mc-' + ts);
+  if (!el) return;
+  let url = "";
+  try { url = localStorage.getItem('voanh_share_webhook') || ""; } catch(err) {}
+  if (url && !/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(url)) {
+    try { localStorage.removeItem('voanh_share_webhook'); } catch(err) {}
+    url = "";
+    toast("Webhook enregistré invalide — resaisissez une URL discord.com ou hooks.slack.com.", "error");
+  }
+  if (!url) {
+    url = (prompt(`URL de webhook Discord ou Slack (elle sera enregistrée dans ce navigateur) :`) || "").trim();
+    if (!url) return;
+    if (!/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(url)) { toast("URL invalide — utilisez un webhook discord.com ou hooks.slack.com.", "error"); return; }
+    try { localStorage.setItem('voanh_share_webhook', url); } catch(err) {}
+  }
+  const text = (el.innerText || el.textContent || "").slice(0, 1900);
+  const isDiscord = url.includes("discord.com");
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isDiscord ? { content: "**VOANH AI**\n" + text } : { text: "*VOANH AI*\n" + text }) });
+    if (res.ok) toast(`Réponse partagée vers ${isDiscord ? "Discord" : "Slack"} !`, "success");
+    else toast(`Échec du partage (HTTP ${res.status}) — vérifiez l'URL du webhook.`, "error");
+  } catch(err) { toast("Partage impossible — vérifiez l'URL du webhook et votre connexion.", "error"); }
+};
+
+// ========== File d'attente hors-ligne : envoi automatique au retour de la connexion ==========
+const flushOfflineQueue = async () => {
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem('voanh_pending_queue') || '[]'); } catch(err) {}
+  if (!q.length || !navigator.onLine) return;
+  try { localStorage.removeItem('voanh_pending_queue'); } catch(err) {}
+  toast(`${q.length} message${q.length > 1 ? 's' : ''} en attente — envoi en cours…`, 'success');
+  state._skipThrottle = true;
+  for (const item of q) {
+    if (!item || !item.content) continue;
+    $("#user-input").value = item.content;
+    try { await _sendMessageOriginal(); } catch(err) {}
+  }
+  state._skipThrottle = false;
+};
+window.addEventListener('online', () => { flushOfflineQueue(); });
+
 // ════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// MARKDOWN (échappement HTML d'abord, puis formatage — pas d'injection)
+// ═══════════════════════════════════════════════════════════════
+const escapeHtmlRaw = t => String(t || '')
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
+function renderMarkdown(text) {
+  const lines = String(text || '').split('\n');
+  let html = '';
+  let inCode = false, codeBuf = [], inList = false;
+  const inline = s => escapeHtmlRaw(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const flushList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  for (const raw of lines) {
+    const fence = raw.match(/^\s*```(.*)$/);
+    if (fence) {
+      if (inCode) {
+        html += `<pre class="md-code"><code>${escapeHtmlRaw(codeBuf.join('\n'))}</code></pre>`;
+        codeBuf = []; inCode = false;
+      } else {
+        flushList();
+        inCode = true;
+      }
+      continue;
+    }
+    if (inCode) { codeBuf.push(raw); continue; }
+    const h = raw.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      flushList();
+      const lvl = h[1].length + 2;
+      html += `<h${lvl}>${inline(h[2])}</h${lvl}>`;
+      continue;
+    }
+    const li = raw.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    if (li) {
+      if (!inList) { html += '<ul class="md-list">'; inList = true; }
+      html += `<li>${inline(li[1])}</li>`;
+      continue;
+    }
+    flushList();
+    if (!raw.trim()) { html += '<div class="md-spacer"></div>'; continue; }
+    html += `<div>${inline(raw)}</div>`;
+  }
+  if (inCode) html += `<pre class="md-code"><code>${escapeHtmlRaw(codeBuf.join('\n'))}</code></pre>`;
+  flushList();
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// APPEL API MUTUALISÉ — retry exponentiel sur 429 / 5xx / réseau
+// ═══════════════════════════════════════════════════════════════
+async function chatRequest(payload, { retries = 2, timeoutMs = 60000 } = {}) {
+  const providerKey = providerForModel(payload.model);
+  const provider = PROVIDERS[providerKey] || PROVIDERS.mistral;
+  const apiKey = getActiveKey(payload.model);
+  if (!apiKey) {
+    throw new Error(`Clé API ${provider.label} manquante — configurez-la gratuitement dans ⬛ CLÉ API (${provider.docs})`);
+  }
+  let lastErrMsg = "Erreur réseau";
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(provider.endpoint, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          ...(providerKey === 'openrouter' ? { "HTTP-Referer": location.origin, "X-Title": "VOANH AI" } : {})
+        },
+        body: JSON.stringify(payload),
+        ...(controller ? { signal: controller.signal } : {})
+      });
+      if (timer) clearTimeout(timer);
+      if (res.ok) return res;
+      const errText = await res.text();
+      let errMsg = errText.slice(0, 300);
+      try { const j = JSON.parse(errText); errMsg = j.message || j.error?.message || errMsg; } catch(e) {}
+      if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+        lastErrMsg = errMsg;
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        continue;
+      }
+      throw new Error(errMsg);
+    } catch(e) {
+      if (timer) clearTimeout(timer);
+      if (e && e.name === "AbortError") {
+        const terr = new Error(`Délai dépassé (${Math.round(timeoutMs / 1000)} s) — ${provider.label} ne répond pas. Vérifiez votre connexion puis réessayez.`);
+        if (attempt < retries) { lastErrMsg = terr.message; await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt))); continue; }
+        throw terr;
+      }
+      const retryable = e instanceof TypeError;
+      if (retryable && attempt < retries) {
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw new Error(lastErrMsg);
+}
+
 // CHAT RENDERING
 // ════════════════════════════════════════
 function renderMessages() {
@@ -2325,13 +3173,14 @@ function renderMessages() {
     const msgId = m.ts || Date.now();
     const memoBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="saveToMemory(' + msgId + ')">⬡ MÉMO</button>' : '';
     const printBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="window.print()">🖨 PDF</button>' : '';
+    const shareBtn = m.role === 'assistant' ? '<button class="msg-action-btn" onclick="shareMsg(' + msgId + ')">⤴ PARTAGER</button>' : '';
     const ratingHtml = m.role === 'assistant' ? `<div class="msg-rating"><span class="rating-label">QUALITÉ</span>${[1,2,3,4,5].map(s => `<button class="rating-star${(m.rating||0)>=s?' active':''}" onclick="rateMessage(${msgId},${s})">★</button>`).join('')}</div>` : '';
     const imgHtml = m.imageData ? `<div class="msg-image"><img src="${m.imageData}" alt="Image jointe" loading="lazy"></div>` : '';
     const audioHtml = m.audioName ? `<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);margin-top:4px">🎵 ${m.audioName}</div>` : '';
     div.innerHTML = `
       <div class="msg-label">${label}</div>
       ${imgHtml}${audioHtml}
-      <div class="message-content" id="mc-${msgId}">${escapeHtml(m.content || '')}</div>
+      <div class="message-content" id="mc-${msgId}">${m.role === 'user' ? escapeHtml(m.content || '') : renderMarkdown(m.content)}</div>
       <div class="msg-meta">
         <span>${new Date(m.ts).toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>
         ${memTags}
@@ -2341,6 +3190,7 @@ function renderMessages() {
         <button class="msg-action-btn" onclick="copyMsg(${msgId})">⎘ COPIER</button>
         ${memoBtn}
         ${printBtn}
+        ${shareBtn}
       </div>`;
     c.appendChild(div);
   });
@@ -2379,7 +3229,8 @@ function buildSystemPrompt() {
   }
   const memPrio = state.agent?.memPrio || 3;
   const memLimit = Math.min(memPrio * 2, 8);
-  const rel = memory.getRelevant("context", memLimit);
+  const lastUserMsg = (state.messages||[]).filter(m => m.role === 'user').pop();
+  const rel = memory.getRelevant(lastUserMsg ? (lastUserMsg.content||'').slice(0, 500) : "", memLimit);
   if (rel.length) prompt += `\n\n[MÉMOIRE GLOBALE ACTIVE]\n${rel.join('\n')}`;
   prompt += "\n\nRéponds dans la langue de l'utilisateur. Sois précis, structuré et professionnel.";
   return prompt;
@@ -2427,7 +3278,7 @@ async function renderArchives() {
       const isFav = c.fav ? true : false;
       const msgCount = (c.messages||[]).filter(m=>m.role!=='system').length;
       const date = c.updated ? new Date(c.updated).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
-      return `<div class="archive-item${isActive?' active-chat':''}" onclick="loadArchiveChat('${c.id}')">
+      return `<div class="archive-item${isActive?' active-chat':''}" onclick="loadArchiveChat('${safeId(c.id)}')">
         <span class="archive-item-icon">${isFav?'★':'◈'}</span>
         <div class="archive-item-content">
           <div class="archive-item-title">${escapeHtml(c.title||'Sans titre')}</div>
@@ -2436,8 +3287,8 @@ async function renderArchives() {
             <span>${date}</span>
           </div>
         </div>
-        <button class="archive-fav-btn${isFav?' fav':''}" onclick="event.stopPropagation();toggleFav('${c.id}')" title="${isFav?'Retirer favoris':'Ajouter favoris'}">${isFav?'★':'☆'}</button>
-        <button class="archive-item-del" onclick="event.stopPropagation();deleteArchiveChat('${c.id}')" title="Supprimer">✕</button>
+        <button class="archive-fav-btn${isFav?' fav':''}" onclick="event.stopPropagation();toggleFav('${safeId(c.id)}')" title="${isFav?'Retirer favoris':'Ajouter favoris'}">${isFav?'★':'☆'}</button>
+        <button class="archive-item-del" onclick="event.stopPropagation();deleteArchiveChat('${safeId(c.id)}')" title="Supprimer">✕</button>
       </div>`;
     }).join('');
   } catch(e) { list.innerHTML = '<div class="archive-empty">Erreur de chargement</div>'; }
@@ -2520,9 +3371,24 @@ async function loadChat(id) {
 async function _sendMessageOriginal() {
   const txt = $("#user-input").value.trim();
   if (!txt) return;
-  if (!state.apiKey) {
-    toast("Configurez votre clé API d'abord", "error");
+  if (!state._skipThrottle && Date.now() - (state._lastSendTs || 0) < 1200) {
+    toast(`Un instant — attendez ~1 seconde entre deux envois.`, "error");
+    return;
+  }
+  state._lastSendTs = Date.now();
+  const activeModelId0 = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
+  if (!getActiveKey(activeModelId0)) {
+    const p = PROVIDERS[providerForModel(activeModelId0)] || PROVIDERS.mistral;
+    toast(`Configurez votre clé API ${p.label} d'abord (gratuit : ${p.docs})`, "error");
     $("#api-modal").classList.add("active");
+    return;
+  }
+  if (!navigator.onLine) {
+    try {
+      const q = JSON.parse(localStorage.getItem('voanh_pending_queue') || '[]');
+      if (q.length < 20) { q.push({ content: txt, ts: now() }); localStorage.setItem('voanh_pending_queue', JSON.stringify(q)); }
+    } catch(err) {}
+    toast(`Hors ligne — message mis en file d'attente, envoi automatique au retour de la connexion.`, "error");
     return;
   }
 
@@ -2536,6 +3402,7 @@ async function _sendMessageOriginal() {
   await saveChat();
 
   const relevantMems = memory.getRelevant(txt, 4);
+  let assistantMsg = null;
 
   try {
     const contextMessages = [
@@ -2548,46 +3415,63 @@ async function _sendMessageOriginal() {
         content:`[Contexte depuis la mémoire globale]\n${relevantMems.join('\n')}\n\nContinuez la conversation :`
       });
     }
-    // Use agent's preferred model if set
     const activeModelId = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
     const model = MODELS.find(m => m.id === activeModelId) || MODELS[0];
-    if (state.agent?.modelPref && state.agent.modelPref !== '') {
-      // temp switch model for this request
-    }
-    // Update context meter
     updateContextMeter();
     const agentTemp = state.agent?.temperature !== undefined ? state.agent.temperature : model.temp;
     const agentMaxTok = state.agent?.maxTokens || 4096;
-    const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${state.apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: activeModelId || state.model,
-        messages: contextMessages,
-        temperature: agentTemp,
-        max_tokens: agentMaxTok,
-        top_p: 0.95
-      })
+
+    const res = await chatRequest({
+      model: activeModelId || state.model,
+      messages: contextMessages,
+      temperature: agentTemp,
+      max_tokens: agentMaxTok,
+      top_p: 0.95,
+      stream: true
     });
 
-    if (!res.ok) {
-      const err = await res.text();
-      let errMsg = err.slice(0, 300);
-      try { const j = JSON.parse(err); errMsg = j.message || j.error?.message || errMsg; } catch(e) {}
-      throw new Error(errMsg);
-    }
-
-    const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || "Aucune réponse";
     hideTyping();
-    state.messages.push({ role:"assistant", content:reply, ts:now(), memoryUsed:relevantMems.length ? relevantMems : undefined });
+    assistantMsg = { role:"assistant", content:"", ts:now(), memoryUsed:relevantMems.length ? relevantMems : undefined };
+    state.messages.push(assistantMsg);
     renderMessages();
+    const contentEl = document.getElementById('mc-' + assistantMsg.ts);
+    const chatEl = $("#chat-container");
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream:true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t.startsWith("data:")) continue;
+        const dataStr = t.slice(5).trim();
+        if (dataStr === "[DONE]") continue;
+        try {
+          const j = JSON.parse(dataStr);
+          const delta = j.choices?.[0]?.delta?.content || "";
+          if (delta) {
+            assistantMsg.content += delta;
+            if (contentEl) {
+              contentEl.innerHTML = renderMarkdown(assistantMsg.content);
+              chatEl.scrollTop = chatEl.scrollHeight;
+            }
+          }
+        } catch(err) {}
+      }
+    }
+    if (!assistantMsg.content) assistantMsg.content = "Aucune réponse";
     await saveChat();
+    renderMessages();
   } catch (e) {
     hideTyping();
+    if (assistantMsg && !assistantMsg.content) {
+      state.messages = state.messages.filter(m => m !== assistantMsg);
+    }
     toast(`Erreur API : ${e.message}`, "error");
     state.messages.push({ role:"assistant", content:`⚠ Requête échouée : ${e.message}`, ts:now() });
     renderMessages();
@@ -2620,16 +3504,16 @@ async function loadAgents() {
       list.innerHTML = `
         <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px">AGENTS EXISTANTS (${agents.length})</div>
         ${agents.map(a => `
-          <div class="agent-preview" onclick="activateAgent('${a.id}')">
+          <div class="agent-preview" onclick="activateAgent('${safeId(a.id)}')">
             <div style="flex:1;min-width:0">
               <div class="agent-preview-name">◈ ${escapeHtml(a.name)}</div>
               <div class="agent-preview-desc">${escapeHtml((a.desc||'').slice(0,80))}${(a.desc||'').length>80?'…':''}</div>
             </div>
             <div class="agent-card-actions">
-              <button class="agent-action-btn" onclick="event.stopPropagation();openEditAgent('${a.id}')" title="Modifier">✎</button>
-              <button class="agent-action-btn" onclick="event.stopPropagation();duplicateAgentById('${a.id}')" title="Dupliquer">⎘</button>
-              <button class="agent-action-btn" onclick="event.stopPropagation();exportAgent('${a.id}')" title="Exporter">⬇</button>
-              <button class="agent-action-btn danger" onclick="event.stopPropagation();deleteAgent('${a.id}')" title="Supprimer">✕</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();openEditAgent('${safeId(a.id)}')" title="Modifier">✎</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();duplicateAgentById('${safeId(a.id)}')" title="Dupliquer">⎘</button>
+              <button class="agent-action-btn" onclick="event.stopPropagation();exportAgent('${safeId(a.id)}')" title="Exporter">⬇</button>
+              <button class="agent-action-btn danger" onclick="event.stopPropagation();deleteAgent('${safeId(a.id)}')" title="Supprimer">✕</button>
             </div>
           </div>
         `).join('')}
@@ -2709,13 +3593,13 @@ async function importData(file) {
     const data = payload.data || payload;
     let count = 0;
     if (data.chats?.length) {
-      for (const c of data.chats) { await db.put('chats', c); count++; }
+      for (const c of data.chats) { c.id = uuid(); await db.put('chats', c); count++; }
     }
     if (data.agents?.length) {
-      for (const a of data.agents) { await db.put('agents', a); count++; }
+      for (const a of data.agents) { a.id = uuid(); await db.put('agents', a); count++; }
     }
     if (data.global_memory?.length) {
-      for (const m of data.global_memory) { await db.put('global_memory', m); count++; }
+      for (const m of data.global_memory) { m.id = uuid(); await db.put('global_memory', m); count++; }
     }
     await memory.getAll();
     await loadAgents();
@@ -2814,8 +3698,10 @@ window.clearAttachedFile = () => {
 async function sendMessage() {
   const txt = document.getElementById('user-input').value.trim();
   if (!txt && !state.attachedFile) return;
-  if (!state.apiKey) {
-    toast("Configurez votre clé API d'abord", "error");
+  const modelForGuard = (state.agent?.modelPref && state.agent.modelPref !== '') ? state.agent.modelPref : state.model;
+  if (!getActiveKey(modelForGuard)) {
+    const p = PROVIDERS[providerForModel(modelForGuard)] || PROVIDERS.mistral;
+    toast(`Configurez votre clé API ${p.label} d'abord (gratuit : ${p.docs})`, "error");
     document.getElementById('api-modal').classList.add("active");
     return;
   }
@@ -2859,12 +3745,7 @@ async function sendMessage() {
     try {
       const agentTemp = state.agent?.temperature ?? model.temp;
       const agentMaxTok = state.agent?.maxTokens || 4096;
-      const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-        method: "POST",
-        headers: { "Authorization": `Bearer ${state.apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok })
-      });
-      if (!res.ok) throw new Error(await res.text());
+      const res = await chatRequest({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok });
       const data = await res.json();
       const reply = data.choices?.[0]?.message?.content || "Aucune réponse";
       hideTyping();
@@ -2889,12 +3770,7 @@ async function sendMessage() {
     return;
   }
 
-  // Normal text message - use original logic but with agent temperature
-  const _model = MODELS.find(m => m.id === state.model) || MODELS[0];
-  const origTemp = _model.temp;
-  if (state.agent?.temperature !== undefined) _model.temp = state.agent.temperature;
   await _sendMessageOriginal();
-  _model.temp = origTemp;
 }
 
 // ════════════════════════════════════════
@@ -2987,7 +3863,7 @@ async function checkFirstRun() {
       updateBrandName();
       return false;
     }
-    const key = getCookie("mistral_api_key");
+    const key = readApiKey();
     if (!key) {
       showWizard();
       return true;
@@ -3051,7 +3927,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans texte avant ou apr�
     method: "POST",
     headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "mistral-large-2512",
+      model: "mistral-large-latest",
       messages: [{ role: "user", content: prompt }],
       temperature: 0.8,
       max_tokens: 8000
@@ -3072,7 +3948,7 @@ function initWizardEvents() {
   document.getElementById('wizard-step1-next').onclick = () => {
     const key = document.getElementById('wizard-api-key').value.trim();
     if (!isValidApiKey(key)) { toast("Clé invalide — min. 20 caractères", "error"); return; }
-    setCookie("mistral_api_key", key);
+    persistApiKey(key);
     state.apiKey = key;
     document.getElementById('api-status').innerHTML = '<span class="status-dot"></span>ONLINE';
     document.getElementById('api-status').className = "status-pill active";
@@ -3332,10 +4208,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     else modelSel.value = state.model;
   } catch(e) {}
 
-  // API Key
-  const cookieKey = getCookie("mistral_api_key");
-  if (cookieKey && isValidApiKey(cookieKey)) {
-    state.apiKey = cookieKey;
+  // API Key (localStorage uniquement ; purge tout cookie hérité)
+  try { document.cookie = 'mistral_api_key=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict'; } catch(err) {}
+  ['groq', 'openrouter', 'cerebras'].forEach(p => {
+    try { state.providerKeys[p] = localStorage.getItem('voanh_' + p + '_api_key') || null; } catch(err) {}
+  });
+  const storedKey = readApiKey();
+  if (storedKey && isValidApiKey(storedKey)) {
+    state.apiKey = storedKey;
     $("#api-status").innerHTML = '<span class="status-dot"></span>ONLINE';
     $("#api-status").className = "status-pill active";
     $("#open-api-modal").textContent = "⬡ CLÉ API";
@@ -3504,7 +4384,10 @@ function bindEvents() {
     if (state.apiKey) {
       // Pre-fill with current key (masked display via type=password)
       $("#api-key-input").value = state.apiKey;
+      if ($("#mistral-key-feedback")) { $("#mistral-key-feedback").className = "key-feedback"; $("#mistral-key-feedback").innerHTML = "Clé enregistrée localement — collez une nouvelle clé pour la remplacer."; }
     }
+    updateKeyBadge("mistral", $("#api-key-input"));
+    ["groq", "openrouter", "cerebras"].forEach(p => updateKeyBadge(p, null));
     $("#api-modal").classList.add("active");
   };
   const closeApiModal = () => $("#api-modal").classList.remove("active");
@@ -3514,17 +4397,22 @@ function bindEvents() {
 
   $("#save-api-key").onclick = () => {
     const k = $("#api-key-input").value.trim();
-    if (!isValidApiKey(k)) {
-      toast("Clé invalide — min. 20 caractères alphanumériques", "error");
+    const v = validateKeyFormat("mistral", k);
+    if (!v.ok) {
+      toast("Clé Mistral refusée : " + v.msg.replace(/<[^>]+>/g, ""), "error");
+      mistralRefresh();
       return;
     }
-    setCookie("mistral_api_key", k);
+    persistApiKey(k);
     state.apiKey = k;
     $("#api-status").innerHTML = '<span class="status-dot"></span>ONLINE';
     $("#api-status").className = "status-pill active";
     if ($("#api-status-mob")) { $("#api-status-mob").innerHTML = '<span class="status-dot"></span>ONLINE'; $("#api-status-mob").className = "status-pill active"; }
+    $("#api-key-input").value = "";
+    updateKeyBadge("mistral", null);
+    if ($("#mistral-key-feedback")) { $("#mistral-key-feedback").className = "key-feedback ok"; $("#mistral-key-feedback").innerHTML = "✔ Clé Mistral enregistrée localement — vos modèles Mistral sont actifs."; }
     closeApiModal();
-    toast("Clé API activée — persistante 365 jours !", "success");
+    toast("Clé API activée — persistante localement !", "success");
     // If no AI config, show wizard step 2
     if (!state.aiConfig) setTimeout(() => showWizard(2), 500);
   };
@@ -3532,14 +4420,89 @@ function bindEvents() {
   if ($("#delete-api-key")) {
     $("#delete-api-key").onclick = () => {
       if (!confirm("Supprimer votre clé API sauvegardée ?")) return;
-      deleteCookie("mistral_api_key");
+      clearApiKey("mistral_api_key");
       state.apiKey = null;
       $("#api-key-input").value = "";
+      updateKeyBadge("mistral", null);
+      mistralRefresh();
       $("#api-status").innerHTML = '<span class="status-dot"></span>OFFLINE';
       $("#api-status").className = "status-pill";
       toast("Clé API supprimée", "success");
     };
   }
+
+  // Clés fournisseurs open source (Groq, OpenRouter, Cerebras) + validation temps réel
+  const initProviderKey = (p, label) => {
+    const input = $(`#${p}-key-input`);
+    if (!input) return;
+    input.value = state.providerKeys[p] || "";
+    const fb = $(`#${p}-key-feedback`);
+    const save = $("#save-" + p + "-key");
+    const del = $("#delete-" + p + "-key");
+    const eye = $(`#${p}-key-eye`);
+    const refresh = () => {
+      const v = validateKeyFormat(p, input.value);
+      if (fb) { fb.className = "key-feedback " + (v.state === "valid" ? "ok" : v.state === "err" ? "err" : v.state === "warn" ? "warn" : ""); fb.innerHTML = v.msg; }
+    };
+    input.addEventListener("input", refresh);
+    if (eye) eye.onclick = () => { input.type = input.type === "password" ? "text" : "password"; eye.textContent = input.type === "password" ? "👁" : "🙈"; };
+    const test = $("#" + p + "-test-key");
+    if (test) test.onclick = () => window.testProviderKey(p);
+    refresh();
+    updateKeyBadge(p, null);
+    if (save) save.onclick = () => {
+      const k = input.value.trim();
+      const v = validateKeyFormat(p, k);
+      if (!v.ok) { toast(`Clé ${label} refusée : ${v.msg.replace(/<[^>]+>/g, "")}`, "error"); refresh(); return; }
+      setProviderKey(p, k);
+      state.providerKeys[p] = k;
+      input.value = "";
+      if (fb) { fb.className = "key-feedback ok"; fb.innerHTML = `✔ Clé ${label} enregistrée localement — sélectionnez un modèle ${label} dans le sélecteur de modèles.`; }
+      updateKeyBadge(p, null);
+      toast(`Clé ${label} activée — stockage local uniquement.`, "success");
+    };
+    if (del) del.onclick = () => {
+      if (!confirm(`Supprimer la clé ${label} ?`)) return;
+      clearProviderKey(p);
+      state.providerKeys[p] = null;
+      input.value = "";
+      refresh();
+      updateKeyBadge(p, null);
+      toast(`Clé ${label} supprimée du stockage local.`, "success");
+    };
+  };
+  initProviderKey('groq', 'Groq');
+  initProviderKey('openrouter', 'OpenRouter');
+  initProviderKey('cerebras', 'Cerebras');
+
+  // Validation temps réelle de la clé Mistral (méme logique que les fournisseurs)
+  const mistralInput = $("#api-key-input");
+  const mistralFb = $("#mistral-key-feedback");
+  const mistralRefresh = () => {
+    if (!mistralInput) return;
+    const v = validateKeyFormat("mistral", mistralInput.value);
+    if (mistralFb) { mistralFb.className = "key-feedback " + (v.state === "valid" ? "ok" : v.state === "err" ? "err" : v.state === "warn" ? "warn" : ""); mistralFb.innerHTML = v.msg; }
+    updateKeyBadge("mistral", mistralInput);
+  };
+  if (mistralInput) {
+    mistralInput.addEventListener("input", mistralRefresh);
+    const mistralEye = $("#mistral-key-eye");
+    if (mistralEye) mistralEye.onclick = () => { mistralInput.type = mistralInput.type === "password" ? "text" : "password"; mistralEye.textContent = mistralInput.type === "password" ? "👁" : "🙈"; };
+  }
+  const mistralTest = $("#mistral-test-key");
+  if (mistralTest) mistralTest.onclick = () => window.testProviderKey('mistral');
+
+  // Webhook de partage (Discord/Slack) : chargement + enregistrement local
+  try { $("#share-webhook-input").value = localStorage.getItem('voanh_share_webhook') || ""; } catch(err) {}
+  if ($("#save-share-webhook")) $("#save-share-webhook").onclick = () => {
+    const u = $("#share-webhook-input").value.trim();
+    if (u && !/^https:\/\/(discord\.com|hooks\.slack\.com)\//.test(u)) { toast("URL invalide \u2014 utilisez un webhook discord.com ou hooks.slack.com.", "error"); return; }
+    try { if (u) localStorage.setItem('voanh_share_webhook', u); else localStorage.removeItem('voanh_share_webhook'); } catch(err) {}
+    toast(u ? "Webhook de partage enregistr\u00e9 localement." : "Webhook de partage supprim\u00e9.", "success");
+  };
+
+  // File d'attente hors-ligne : vidage au démarrage si connecté
+  if (navigator.onLine) { try { flushOfflineQueue(); } catch(err) {} }
 
   // Agent Modal
   const openAgentModal = async () => {
@@ -3821,5 +4784,108 @@ function bindEvents() {
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* VOANH AI ADVANCED — couche d'amélioration progressive non destructive */
+(() => {
+  'use strict';
+  const boot = () => {
+    const root = document.documentElement;
+
+    // Régions principales annotées pour les technologies d'assistance.
+    const chat = document.getElementById('chat-container');
+    if (chat) { chat.setAttribute('role', 'log'); chat.setAttribute('aria-live', 'polite'); chat.setAttribute('aria-relevant', 'additions text'); }
+    const input = document.getElementById('user-input');
+    if (input) { input.setAttribute('aria-label', 'Votre message'); input.setAttribute('enterkeyhint', 'send'); }
+    const send = document.getElementById('send-btn');
+    if (send) send.setAttribute('aria-label', 'Envoyer le message');
+
+    // Reste utilisable quand le clavier virtuel Android redimensionne le viewport.
+    if (window.visualViewport) {
+      let raf = 0;
+      window.visualViewport.addEventListener('resize', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          root.style.setProperty('--voanh-visual-height', `${window.visualViewport.height}px`);
+        });
+      }, { passive: true });
+    }
+
+    // Indicateur de connexion ; purement informatif, aucune requête réseau.
+    const status = document.createElement('div');
+    status.id = 'voanh-network-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.style.cssText = 'position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:500;display:none;padding:7px 12px;border:1px solid var(--ink,#1c1811);border-radius:2px;background:var(--ink,#1c1811);color:var(--void,#f3edde);font:11px var(--font-mono,monospace);letter-spacing:0.08em;box-shadow:3px 3px 0 rgba(28,24,17,0.25);max-width:90vw;text-align:center';
+    document.body.appendChild(status);
+    const updateNetwork = () => {
+      status.textContent = navigator.onLine ? 'CONNEXION RÉTABLIE' : 'HORS LIGNE — vérifiez votre connexion';
+      status.style.display = navigator.onLine ? 'none' : 'block';
+    };
+    window.addEventListener('online', updateNetwork);
+    window.addEventListener('offline', updateNetwork);
+    updateNetwork();
+
+    // Raccourcis clavier sans interférer avec la saisie ni les contrôles existants.
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(el => el.classList.remove('active'));
+        document.getElementById('mobile-menu')?.classList.remove('open');
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        document.getElementById('user-input')?.focus();
+      }
+    });
+
+    // Capacité de stockage quand l'API est disponible ; ne lit ni ne transmet aucun contenu.
+    if (navigator.storage?.estimate) {
+      navigator.storage.estimate().then(({ usage, quota }) => {
+        if (typeof usage === 'number' && typeof quota === 'number') {
+          root.dataset.voanhStorageUsage = String(Math.round(usage / 1024));
+          root.dataset.voanhStorageQuota = String(Math.round(quota / 1024));
+        }
+      }).catch(() => {});
+    }
+
+    // Sécurité par défaut pour les liens externes ajoutés par de futures extensions.
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[target="_blank"]');
+      if (link) link.rel = 'noopener noreferrer';
+    }, true);
+
+    // Focus trap dans les modales + retour du focus à la fermeture (navigation clavier).
+    let modalPrevFocus = null;
+    let modalIsOpen = false;
+    const focusables = modal => Array.from(modal.querySelectorAll('button, input, textarea, select, a[href]')).filter(el => !el.disabled);
+    new MutationObserver(() => {
+      const active = document.querySelector('.modal-overlay.active');
+      if (active && !modalIsOpen) {
+        modalIsOpen = true;
+        modalPrevFocus = document.activeElement;
+        setTimeout(() => { const f = focusables(active)[0]; if (f) f.focus(); }, 0);
+      } else if (!active && modalIsOpen) {
+        modalIsOpen = false;
+        if (modalPrevFocus && modalPrevFocus.focus) modalPrevFocus.focus();
+        modalPrevFocus = null;
+      }
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !modalIsOpen) return;
+      const active = document.querySelector('.modal-overlay.active');
+      if (!active) return;
+      const els = focusables(active);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      else if (!active.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    });
+
+    console.info('[VOANH ADVANCED] Couche responsive et accessibilité chargée.');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script>
 </body>
 </html>
